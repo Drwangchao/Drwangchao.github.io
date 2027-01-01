@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060e1d">
+  <title>太赫兹可靠通信 · Chao Wang | 西安电子科技大学</title>
+  <meta name="description" content="通过动态波束演示和可交互的论文仿真曲线，了解西安电子科技大学王超团队与合作者在波束训练、混合预编码优化和多用户复用方面的研究。">
+  <link rel="canonical" href="https://drwangchao.github.io/thz/">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="field.js"></script>
+  <script defer src="papers.js"></script>
+  <script defer src="research.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.2" ry="9.4"/><path d="M3 12h18"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+      <symbol id="beam" viewBox="0 0 40 40"><circle cx="7" cy="20" r="2"/><path d="M13 14a9 9 0 0 1 0 12M19 9a16 16 0 0 1 0 22M25 4a23 23 0 0 1 0 32M7 20 31 6M7 20l24 14" /><path d="M11 20h24" stroke-dasharray="2 4"/></symbol>
+      <symbol id="matrix" viewBox="0 0 40 40"><path d="m4 13 16-9 16 9-16 9ZM4 20l16 9 16-9M4 27l16 9 16-9M12 9l16 9M12 18l16-9"/></symbol>
+      <symbol id="nodes" viewBox="0 0 40 40"><circle cx="7" cy="20" r="4"/><circle cx="30" cy="6" r="3.6"/><circle cx="33" cy="20" r="3.6"/><circle cx="30" cy="34" r="3.6"/><path d="M11 20h18M10 17 27 8M10 23l17 9"/></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+      <symbol id="start" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+      <symbol id="brand" viewBox="0 0 44 40"><g stroke-width="3.6"><path d="M3 17v6m7-12v18M17 4v32M24 8v24M31 13v14m7-10v6"/></g></symbol>
+    </defs>
+  </svg>
+  <section class="night" id="overview">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="https://drwangchao.github.io/"><svg><use href="#brand"/></svg>Chao Wang</a>
+        <nav>
+          <a class="here" href="#overview" data-en="Overview">研究概览</a>
+          <a href="#performance" data-en="Performance">性能对比</a>
+          <a href="#papers" data-en="Papers">论文成果</a>
+        </nav>
+        <button id="lang"><svg><use href="#globe"/></svg><span data-en="中文">EN</span></button>
+        <a class="home" href="https://drwangchao.github.io/"><span data-en="Homepage">个人主页</span><svg><use href="#out"/></svg></a>
+      </div>
+    </header>
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="eyebrow">XIDIAN UNIVERSITY <i></i> THz RESEARCH</div>
+        <h1 data-en="Reliable THz Communications">太赫兹可靠通信</h1>
+        <p id="lead"></p>
+        <div class="actions">
+          <a class="primary" href="#performance"><span data-en="Compare results">查看性能对比</span><svg><use href="#down"/></svg></a>
+          <a class="link" href="#papers"><svg><use href="#book"/></svg><span data-en="18 papers">18 篇论文</span></a>
+        </div>
+      </div>
+      <div class="art">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="display">
+          <span class="mode"><i></i><span id="modeText"></span></span>
+          <button id="play" class="circle" aria-label="暂停动画"><svg><use href="#stop"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap chapters" role="group" aria-label="研究方向">
+      <button class="chapter" aria-pressed="true"><svg><use href="#beam"/></svg>
+        <span><span class="topic" data-en="Beam training">波束训练</span><span class="figure">≈ 3 dB</span><span class="caption" data-en="Lower estimation error">信道估计误差降低</span></span>
+      </button>
+      <button class="chapter" aria-pressed="false"><svg><use href="#matrix"/></svg>
+        <span><span class="topic" data-en="Hybrid precoding">混合预编码优化</span><span class="figure">16 → 4</span><span class="caption" data-en="RF chains at similar secrecy rates">相近保密速率下的射频链数</span></span>
+      </button>
+      <button class="chapter" aria-pressed="false"><svg><use href="#nodes"/></svg>
+        <span><span class="topic" data-en="Multi-user multiplexing">多用户复用</span><span class="figure">≈ 40%</span><span class="caption" data-en="Less time to serve all users">总传输时间缩短</span></span>
+      </button>
+    </div>
+  </section>
+  <main>
+    <section class="wrap analysis" id="performance">
+      <div class="heading">
+        <div><div class="kicker">PERFORMANCE</div><h2 data-en="Performance comparison">性能对比</h2></div>
+        <div class="switcher" id="study" role="group" aria-label="选择仿真"></div>
+      </div>
+      <div class="experiment">
+        <article>
+          <div class="tag" id="type"></div>
+          <h3 id="caseTitle"></h3>
+          <p id="how"></p>
+          <dl><dt data-en="Setup">仿真设置</dt><dd id="setup"></dd><dt data-en="Comparison">对比方法</dt><dd id="methods"></dd></dl>
+          <a id="source" target="_blank" rel="noopener"></a>
+        </article>
+        <div class="plot">
+          <div class="chartHead"><h4 id="axis"></h4><label id="variantLabel"><span id="variantText"></span><select id="variant"></select></label></div>
+          <div id="legend"></div>
+          <svg id="chart" role="img"></svg>
+          <div class="scrub">
+            <button id="sweep" class="circle" aria-label="播放曲线"><svg><use href="#start"/></svg></button>
+            <label id="xLabel" for="point"></label><input type="range" id="point" min="0" step="1"><strong id="xValue"></strong>
+          </div>
+          <div id="readout" aria-live="polite"></div>
+          <details><summary data-en="How to read the data">图表数据与读数说明</summary><div id="notes"></div><div id="values"></div></details>
+        </div>
+      </div>
+    </section>
+    <section id="papers">
+      <div class="wrap">
+        <div class="heading"><div><div class="kicker">PUBLICATIONS</div><h2><span data-en="Publications">论文成果</span> <sup id="count">18</sup></h2></div>
+          <div class="switcher" id="filters" role="group" aria-label="筛选论文"></div>
+        </div>
+        <div id="list"></div>
+        <button id="more"></button>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Chao Wang <b>·</b> <span data-en="Xidian University">西安电子科技大学</span></span>
+  <a href="#overview"><span data-en="Back to top">回到顶部</span><svg><use href="#down"/></svg></a></div></footer>
+  <noscript>请启用 JavaScript 查看动态演示与仿真图表。 Enable JavaScript to explore the interactive results.</noscript>
+</body>
+</html>

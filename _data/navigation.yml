@@ -3,6 +3,9 @@ main:
 #  - title: "Publications"
 #    url: /publications/
 
+  - title: "THz Research"
+    url: /thz/
+
   - title: "Awards"
     url: /awards/
 
