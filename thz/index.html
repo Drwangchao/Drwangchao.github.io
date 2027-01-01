@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060e1d">
-  <title>太赫兹可靠通信 · Chao Wang | 西安电子科技大学</title>
-  <meta name="description" content="通过动态波束演示和可交互的论文仿真曲线，了解西安电子科技大学王超团队与合作者在波束训练、混合预编码优化和多用户复用方面的研究。">
+  <title>太赫兹可靠通信 | 西安电子科技大学与伦敦大学学院联合研究成果</title>
+  <meta name="description" content="西安电子科技大学与伦敦大学学院中英合作研究项目。通过动态波束演示和论文仿真曲线，探索波束训练、混合预编码优化与多用户复用。">
   <link rel="canonical" href="https://drwangchao.github.io/thz/">
   <link rel="stylesheet" href="style.css">
   <script defer src="field.js"></script>
@@ -25,25 +25,28 @@
       <symbol id="nodes" viewBox="0 0 40 40"><circle cx="7" cy="20" r="4"/><circle cx="30" cy="6" r="3.6"/><circle cx="33" cy="20" r="3.6"/><circle cx="30" cy="34" r="3.6"/><path d="M11 20h18M10 17 27 8M10 23l17 9"/></symbol>
       <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
       <symbol id="start" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
-      <symbol id="brand" viewBox="0 0 44 40"><g stroke-width="3.6"><path d="M3 17v6m7-12v18M17 4v32M24 8v24M31 13v14m7-10v6"/></g></symbol>
     </defs>
   </svg>
   <section class="night" id="overview">
     <header>
       <div class="wrap bar">
-        <a class="brand" href="https://drwangchao.github.io/"><svg><use href="#brand"/></svg>Chao Wang</a>
+        <div class="partners">
+          <a href="https://www.xidian.edu.cn/" target="_blank" rel="noopener"><img width="270" height="72" src="xidian.png" alt="西安电子科技大学 Xidian University"></a>
+          <i aria-hidden="true"></i>
+          <a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener"><img width="1394" height="391" src="ucl.svg" alt="伦敦大学学院 University College London (UCL)"></a>
+        </div>
         <nav>
           <a class="here" href="#overview" data-en="Overview">研究概览</a>
           <a href="#performance" data-en="Performance">性能对比</a>
           <a href="#papers" data-en="Papers">论文成果</a>
         </nav>
         <button id="lang"><svg><use href="#globe"/></svg><span data-en="中文">EN</span></button>
-        <a class="home" href="https://drwangchao.github.io/"><span data-en="Homepage">个人主页</span><svg><use href="#out"/></svg></a>
+        <a class="home" href="https://drwangchao.github.io/"><span>Chao Wang</span><svg><use href="#out"/></svg></a>
       </div>
     </header>
     <div class="wrap hero">
       <div class="intro">
-        <div class="eyebrow">XIDIAN UNIVERSITY <i></i> THz RESEARCH</div>
+        <div class="eyebrow"><span data-en="Xidian University × University College London">西安电子科技大学与伦敦大学学院联合研究成果</span></div>
         <h1 data-en="Reliable THz Communications">太赫兹可靠通信</h1>
         <p id="lead"></p>
         <div class="actions">
@@ -103,12 +106,16 @@
         <div class="heading"><div><div class="kicker">PUBLICATIONS</div><h2><span data-en="Publications">论文成果</span> <sup id="count">18</sup></h2></div>
           <div class="switcher" id="filters" role="group" aria-label="筛选论文"></div>
         </div>
+        <div class="about">
+          <div class="project" data-en="NSFC–RS China–UK Joint Research  ·  Grant 12411530120  ·  2024–2026">NSFC–RS 中英合作项目  ·  项目批准号 12411530120  ·  2024–2026</div>
+          <p data-en="Xidian University and University College London (UCL) collaborated on intelligent signal processing for extremely large terahertz arrays. The project produced 18 papers, including six co-authored by researchers from both universities.">西安电子科技大学（Xidian University）与伦敦大学学院（University College London）合作开展“面向太赫兹通信的超大规模阵列信号智能处理技术研究”。这里收录 18 篇项目相关论文，其中 6 篇由两校研究人员共同署名。</p>
+        </div>
         <div id="list"></div>
         <button id="more"></button>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>Chao Wang <b>·</b> <span data-en="Xidian University">西安电子科技大学</span></span>
+  <footer><div class="wrap"><a href="https://drwangchao.github.io/">Chao Wang <b>·</b> <span data-en="Homepage">个人主页</span></a>
   <a href="#overview"><span data-en="Back to top">回到顶部</span><svg><use href="#down"/></svg></a></div></footer>
   <noscript>请启用 JavaScript 查看动态演示与仿真图表。 Enable JavaScript to explore the interactive results.</noscript>
 </body>

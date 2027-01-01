@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id);
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const doi=i=>'https://doi.org/10.1109/'+papers[i-1][4];
 const chapters=[...document.querySelectorAll('.chapter')];
+// Author affiliations on the project papers, following PDF numbering.
+const joint=new Set([4,5,6,8,10,13]);
 const studies=[
   {
     id:13, fig:'5', venue:'ICC Workshops 2026', x:[-5,-2.5,0,2.5,5,7.5,10], unit:'dB', ticks:[-16,-14,-12,-10,-8,-6], at:2,
@@ -102,7 +104,7 @@ function buttons(id,start,last,chosen,call){
   }
   [...box.children].forEach((b,k)=>{
     const i=k+start;
-    b.textContent=i<0?tr('全部','All'):label(i);
+    b.textContent=i===3?tr('两校合著','Joint papers'):i<0?tr('全部','All'):label(i);
     b.setAttribute('aria-pressed',i===chosen);
   });
 }
@@ -189,8 +191,8 @@ function cursor(event){
 $('chart').onpointermove=cursor;$('chart').onpointerdown=cursor;
 new ResizeObserver(()=>chart()).observe($('chart'));
 function catalog(){
-  buttons('filters',-1,2,filter,i=>{filter=i;expanded=false;catalog()});
-  const order=[13,15,1,18,11,7,2,3,4,5,6,8,9,10,12,14,16,17].filter(i=>filter<0||papers[i-1][0]===filter);
+  buttons('filters',-1,3,filter,i=>{filter=i;expanded=false;catalog()});
+  const order=[13,15,1,4,5,6,8,10,18,11,7,2,3,9,12,14,16,17].filter(i=>filter===3?joint.has(i):filter<0||papers[i-1][0]===filter);
   $('count').textContent=order.length;
   const list=$('list');list.replaceChildren();
   for(const i of order.slice(0,expanded?18:6)){
@@ -199,6 +201,11 @@ function catalog(){
     a.innerHTML='<span class="id">'+String(i).padStart(2,'0')+'</span><div><h4 lang="en"></h4><p class="summary"></p><p class="venue"></p></div><span class="theme">'+label(group)+'</span>'+icon('out');
     a.querySelector('h4').textContent=title;a.querySelector('.venue').textContent=venue+'  ·  '+year;
     a.querySelector('.summary').textContent=pick(summaries[i-1]);
+    if(joint.has(i)){
+      const badge=document.createElement('span');badge.className='joint';
+      badge.textContent=tr('两校合著','Xidian × UCL');
+      a.querySelector('.venue').append(badge);
+    }
     list.append(a);
   }
   $('more').hidden=order.length<=6;
@@ -207,7 +214,7 @@ function catalog(){
 $('more').onclick=()=>{expanded=!expanded;catalog();if(!expanded)$('papers').scrollIntoView()};
 function translate(){
   document.documentElement.lang=tr('zh-CN','en');
-  document.title=tr('太赫兹可靠通信 · Chao Wang | 西安电子科技大学','Reliable THz Communications · Chao Wang | Xidian University');
+  document.title=tr('太赫兹可靠通信 | 西安电子科技大学与伦敦大学学院联合研究成果','Reliable THz Communications | Joint research by Xidian University and University College London');
   document.querySelectorAll('[data-en]').forEach(el=>{
     if(!el.dataset.zh)el.dataset.zh=el.textContent;
     el.textContent=lang?el.dataset.en:el.dataset.zh;
