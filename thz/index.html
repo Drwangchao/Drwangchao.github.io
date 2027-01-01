@@ -7,10 +7,10 @@
   <title>太赫兹可靠通信 | 西安电子科技大学与伦敦大学学院联合研究成果</title>
   <meta name="description" content="西安电子科技大学与伦敦大学学院中英合作研究项目。通过动态波束演示和论文仿真曲线，探索波束训练、混合预编码优化与多用户复用。">
   <link rel="canonical" href="https://drwangchao.github.io/thz/">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="field.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="field.js?v=3"></script>
   <script defer src="papers.js"></script>
-  <script defer src="research.js"></script>
+  <script defer src="research.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -49,15 +49,23 @@
         <div class="eyebrow"><span data-en="Xidian University × University College London">西安电子科技大学与伦敦大学学院联合研究成果</span></div>
         <h1 data-en="Reliable THz Communications">太赫兹可靠通信</h1>
         <p id="lead"></p>
+        <div id="stages" role="group" aria-label="分步演示"></div>
         <div class="actions">
           <a class="primary" href="#performance"><span data-en="Compare results">查看性能对比</span><svg><use href="#down"/></svg></a>
           <a class="link" href="#papers"><svg><use href="#book"/></svg><span data-en="18 papers">18 篇论文</span></a>
         </div>
       </div>
       <div class="art">
-        <canvas id="field" aria-hidden="true"></canvas>
+        <canvas id="field" role="img" aria-label="基站天线阵列与手机用户"></canvas>
+        <div class="chain">
+          <span data-en="Digital precoder">数字预编码器</span><svg><use href="#next"/></svg>
+          <span data-en="RF chains">射频链</span><svg><use href="#next"/></svg>
+          <span data-en="Analog precoder">模拟预编码器</span><svg><use href="#next"/></svg>
+          <span data-en="Array">天线阵列</span>
+        </div>
         <div class="display">
           <span class="mode"><i></i><span id="modeText"></span></span>
+          <button id="replay" class="circle" aria-label="重播本幕"><svg viewBox="0 0 24 24"><path d="M4 9A8.5 8.5 0 1 1 5 17M4 3v6h6"/></svg></button>
           <button id="play" class="circle" aria-label="暂停动画"><svg><use href="#stop"/></svg></button>
         </div>
       </div>
@@ -70,7 +78,7 @@
         <span><span class="topic" data-en="Hybrid precoding">混合预编码优化</span><span class="figure">16 → 4</span><span class="caption" data-en="RF chains at similar secrecy rates">相近保密速率下的射频链数</span></span>
       </button>
       <button class="chapter" aria-pressed="false"><svg><use href="#nodes"/></svg>
-        <span><span class="topic" data-en="Multi-user multiplexing">多用户复用</span><span class="figure">≈ 40%</span><span class="caption" data-en="Less time to serve all users">总传输时间缩短</span></span>
+        <span><span class="topic" data-en="Multi-user multiplexing">多用户复用</span><span class="figure">RSMA</span><span class="caption" data-en="1 common + 3 private streams">1 路公共流 + 3 路私有流</span></span>
       </button>
     </div>
   </section>
@@ -79,6 +87,10 @@
       <div class="heading">
         <div><div class="kicker">PERFORMANCE</div><h2 data-en="Performance comparison">性能对比</h2></div>
         <div class="switcher" id="study" role="group" aria-label="选择仿真"></div>
+      </div>
+      <div id="multiStudy" hidden>
+        <button data-en="RSMA sum rate">RSMA 和速率</button>
+        <button data-en="Multi-cell delivery time">多小区传输时间</button>
       </div>
       <div class="experiment">
         <article>

@@ -61,166 +61,371 @@ function createField(canvas, onPhase, onNext) {
     }
     back.width=W;back.height=H;back.getContext('2d').drawImage(canvas,0,0);
   }
-  const A=[285,318];
-  function tile(u,v,d=0){
-    return [A[0]+(u-.5)*144+(v-.5)*12+d,A[1]+(u-.5)*79+(v-.5)*247-d*.33];
+  // One fully populated 8 by 16 panel, with a shared aperture for all streams.
+  const A=[306,221],mint='114,255,174',colors=[aqua,'193,156,255',gold];
+  function point(u,v,d=0){
+    return [A[0]+(u-.5)*122+d,A[1]+(u-.5)*41+(v-.5)*158-d*.38];
   }
-  function panel(x,y,w,h,d,fill,border,lw=1){
-    polygon([tile(x,y,d),tile(x+w,y,d),tile(x+w,y+h,d),tile(x,y+h,d)],fill,border,lw)
+  const lerp=(a,b,f)=>a.map((n,i)=>mix(n,b[i],f));
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>clamp(x)**2*(3-2*clamp(x));
+  const line=(coords,c,width=1)=>{path(coords);stroke(c,width)};
+  const disk=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()};
+  function grad(x,y,X,Y,...stops){
+    const a=g.createLinearGradient(x,y,X,Y);
+    stops.forEach((c,i)=>a.addColorStop(i/(stops.length-1),c));
+    return a
   }
-  function array(t,f){
-    glow(286,459,162,62,blue,.32);
-    oval(282,477,123,33,-.02,tint(aqua,.18));
-    oval(282,477,95,24,-.02,tint(aqua,.24));
-    for(let layer=-26;layer<0;layer+=2){
-      panel(-.03,-.022,1.06,1.044,layer,'#081d36',layer%8===0?'#498fd4':'#144880',1.6)
-    }
-    panel(-.03,-.022,1.06,1.044,0,'#0a2847','#8edaff',1.7);
-    panel(-.015,-.013,1.03,1.026,1,'#07182f','#216aa7');
-    for(let j=0;j<16;j++)for(let i=0;i<10;i++){
-      const u=i/10,v=j/16;
-      const q=sin(1.4*t+u*3.9+v*7)*.5+.5;
-      const active=topic===0?(j>2&&j<13&&i>1&&i<9&&!(j===5&&i<4)):
-        topic===1?(j%4<3):(j%5<4&&(j+i*2)%5!==1);
-      let c=topic===2?[aqua,lilac,gold][Math.floor(j/6)]:aqua;
-      const power=active?(.22+.5*q+.2*f):.018;
-      panel(u+.008,v+.005,.084,.052,1,'#0e3a61',tint(blue,.68));
-      panel(u+.014,v+.01,.072,.042,2,tint(c,power),tint(pale,power*.85),.85)
-    }
-    for(let i=0;i<4;i++){
-      const [x,y]=tile(i%2,Math.floor(i/2));
-      glow(x,y,6,6,pale,.9)
-    }
+  function rect(x,y,w,h,r,c,border,lw=1){
+    g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill();if(border)stroke(border,lw)
   }
-  function beam(end,radius,col,amplitude,shift,t,amount,offset=0){
-    const [x,y]=end,origin=tile(.5,.5+offset,7);
-    const dx=x-origin[0],dy=y-origin[1],len=Math.hypot(dx,dy),theta=Math.atan2(dy,dx);
-    g.save();g.translate(...origin);g.rotate(theta);g.globalCompositeOperation='lighter';
-    const wave=(p)=>shift*sin(p*Math.PI*.84);
-    const width=p=>radius*(1-p)**1.08+(1.5+amplitude)*p+9*sin(Math.PI*p);
-    const px=p=>len*p;
-    const py=(p,k)=>wave(p)+width(p)*k;
-    for(let j=0;j<4;j++){
-      const k=.21+j*.26;
-      const grad=g.createLinearGradient(0,0,len,0);
-      grad.addColorStop(0,tint(col,.018*amount));grad.addColorStop(.6,tint(col,.065*amount));grad.addColorStop(1,tint(col,.14*amount));
-      const shape=[];
-      for(let i=0;i<=30;i++)shape.push([px(i/30),py(i/30,k)]);
-      for(let i=30;i>=0;i--)shape.push([px(i/30),py(i/30,-k)]);
-      polygon(shape,grad)
-    }
-    for(let i=0;i<55;i++){
-      const [a,b,c]=sparks[i];
-      const k=(a-.5)*2;
-      const from=(b-.5)*92;
-      g.beginPath();
-      g.moveTo(from,py(0,k));g.bezierCurveTo(len*.28,py(.26,k)+10*sin(i*7+t),len*.66,py(.6,k)+wave(.6)*.25,len,py(1,k));
-      stroke(tint(col,amount*(.035+.23*c**3)),.55+c*.75)
-    }
-    for(let i=0;i<8;i++){
-      const p=(i/8+t*.125)%1;
-      const r=width(p);
-      const a=sin(p*Math.PI)**.66*amount;
-      oval(px(p),wave(p),r*.32,r,0,tint(col,.33*a),1.15);
-      oval(px(p),wave(p),r*.32,r,0,tint(pale,.49*a),1.65,-1.35,1.35)
-    }
-    for(let i=0;i<Math.round(310*amount);i++){
-      const [a,b,c,d]=sparks[i];
-      const p=(a+t*(.125+.23*b))%1;
-      const k=2*c-1;
-      const X=px(p),Y=py(p,k);
-      const alpha=(.24+.68*d)*sin(p*Math.PI)**.4;
-      path([[X,Y],[X+1+d**7*13,Y-k*2*d**7]]);
-      stroke(tint(i%4===0?pale:col,alpha),.8+1.25*d**4)
-    }
-    glow(len*.75,wave(.75),len*.43,15,col,.18*amount);
-    g.restore()
+  const shapes=new Map();
+  function shape(d,c,edge,w=1){
+    if(!shapes.has(d))shapes.set(d,new Path2D(d));
+    const p=shapes.get(d);
+    if(c){g.fillStyle=c;g.fill(p)}
+    if(edge){g.lineWidth=w;g.strokeStyle=edge;g.stroke(p)}
   }
-  function user(x,y,c,intensity,t){
-    const a=.5+.5*intensity, base=480-(x-650)*.15;
-    g.setLineDash([3,5]);path([[x,y+10],[x,base]]);
-    stroke(tint(c,.43),1);g.setLineDash([]);
-    glow(x,base,65,18,c,.18);
-    for(let i=0;i<3;i++)oval(x,base,13+i*11,4+i*3,0,tint(c,.65-i*.16));
-    g.save();g.globalCompositeOperation='lighter';
-    glow(x,y,79,79,c,a*.8);glow(x,y,84,3,c,a);glow(x,y,3,57,c,a);
-    for(let i=0;i<3;i++){
-      const p=(i/3+t*.28)%1;
-      const r=16+p*52;
-      oval(x,y,r,r,0,tint(c,(1-p)*.68*a),1.2)
-    }
-    for(let i=0;i<4;i++)oval(x,y,30,30,0,tint(pale,.89),1.6,i*tau/4+t*.22,i*tau/4+t*.22+.38);
-    oval(x,y,12,12,0,tint(c,a),1.8);
-    g.beginPath();g.arc(x,y,5+2*intensity,0,tau);g.fillStyle='#fff';g.fill();
-    g.restore()
+  function ground(x,y,r,c){
+    glow(x,y,r*1.18,r*.26,c,.37);
+    for(let i=0;i<3;i++)oval(x,y,r*(1-.19*i),r*(.21-.04*i),0,tint(c,.22+i*.18),1.5)
   }
-  function label(x,y,txt,c,side){
-    const px=Math.min(20,Math.max(12,canvas.clientWidth/75));
-    const ww=38*side;
-    path([[x,y],[x+ww,y-39],[x+ww+side*24,y-39]]);stroke(tint(c,.72),1.25);
-    g.save();g.translate(x+ww+side*32,y-39);g.scale(1/sx,1/sy);
-    g.font='500 '+px+'px "Segoe UI","Microsoft YaHei",sans-serif';
-    g.textAlign=side>0?'left':'right';g.textBaseline='middle';
-    g.shadowColor='#061425';g.shadowBlur=4;g.fillStyle=tint(pale,.95);g.fillText(txt,0,0);g.restore()
-  }
-  function draw(){
-    const t=time, p=Math.min(1,Math.max(0,(t-2.6)/2));
-    const f=p*p*(3-2*p), mode=f<.05?0:f<.98?1:2;
-    if(mode!==phase){phase=mode;onPhase(phase)}
-    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.drawImage(back,0,0);
-    g.scale(W/1000,H/620);
-    const T=[764,213];
-    if(topic!==2){
-      for(let i=1;i<=4;i++){
-        const r=105*i;
-        oval(...A,r,r,-.25,tint(blue,.27),1.05,-.45,.48)
-      }
-      for(let j=-3;j<=3;j++){
-        const th=-.212+j*.138;
-        g.setLineDash([4,8]);path([A,[A[0]+cos(th)*570,A[1]+sin(th)*570]]);stroke(tint(blue,.4),1);g.setLineDash([])
-      }
-    }
-    array(t,f);
-    if(topic===0){
-      const off=(1-f)*126*sin(2.65*t);
-      // A sweep and the paths jointly recovered from a visible sub-aperture.
-      for(const s of [-1,1]){
-        const bend=s*(80+sin(t)*11);
-        g.beginPath();g.moveTo(...tile(.55,.5+.25*s));g.quadraticCurveTo(566,268+bend*2,...T);
-        stroke(tint(aqua,.14+.36*f),1.2);
-        for(let i=0;i<26;i++){
-          const h=(i/26+t*.14)%1;
-          const x=mix(A[0],T[0],h), y=mix(A[1]+60*s,T[1],h)+4*h*(1-h)*bend;
-          g.fillStyle=tint(aqua,.25+.65*f);g.fillRect(x,y,2,2)
+  function tower(t){
+    const steel=grad(198,0,339,0,'#3370a1','#c5e9ff','#628cbe','#c1e2ff','#34729c');
+    const bed=grad(0,438,0,478,'#779ac9','#1b3858','#0a1830');
+    ground(258,465,111,aqua);
+    polygon([[168,444],[257,422],[346,443],[346,464],[255,487],[168,466]],bed,'#6897ca',1.7);
+    polygon([[168,444],[257,422],[346,443],[255,467]],'#28517c','#a5caee',1.7);
+    line([[168,457],[255,479],[346,455]],'#6cddfc',2);
+    // Side and front faces of the tapered lattice tower.
+    const leg=(j,i)=>[258+(i===0?-(21+9*j):i===1?21+9*j:0),245+j*51+(i===2?-15:0)];
+    for(const [a,b] of [[0,2],[2,1],[1,0]]){
+      const rear=b===2||a===2;
+      for(let j=0;j<4;j++){
+        for(const seg of [[leg(j,a),leg(j+1,b)],[leg(j,b),leg(j+1,a)],[leg(j,a),leg(j,b)]]){
+          line(seg,'#081a33',9);line(seg,rear?'#356087':steel,5.5)
         }
       }
-      beam([T[0],T[1]+off],92,aqua,30*(1-f),off*.22,t,1);
-      user(...T,aqua,f,t);
-      label(715,181,english?'Target user':'目标用户',aqua,-1)
-    }else if(topic===1){
-      for(let j=-1;j<=1;j++){
-        const col=[lilac,aqua,gold][j+1];
-        beam([T[0],T[1]+j*124*(1-f)],36,col,16*(1-f),j*24,t,.77,j*.26);
+      line([leg(0,a),leg(4,a)],'#183e61',13);
+      line([leg(0,a),leg(4,a)],rear?'#41709a':steel,8)
+    }
+    for(let i=0;i<2;i++){
+      const [x,y]=leg(4,i);
+      rect(x-13,y-6,26,13,2,'#143454','#7fa1c4',2)
+    }
+    rect(249,107,18,175,4,steel,'#95c0e1',1);
+    line([[258,105],[258,72]],'#98c6ed',3.5);
+    glow(258,75,17,17,'255,105,87',.6+.35*cos(t*4));
+    disk(258,75,4,'#ff997f');
+    for(const y of [156,240]){
+      line([[209,y],[296,y-9]],'#0b233f',15);
+      line([[209,y],[296,y-9]],steel,8)
+    }
+    rect(195,114,24,151,6,grad(195,0,219,0,'#39669d','#c1e9ff','#6a9ac6','#29557f'),'#acd5fc',1.6);
+    for(let i=0;i<2;i++)line([[196,137+i*102],[218,137+i*102]],'#284970',3);
+    for(let j=0;j<3;j++){
+      g.beginPath();g.moveTo(207+j*5,264);g.bezierCurveTo(212,295+j*8,253,283+j*9,256,311+j*4);
+      stroke('#639cc7',2)
+    }
+    rect(188,271,141,12,2,steel,'#69ade8',1.6);
+    line([[195,270],[195,249],[231,249],[231,273]],'#95b8d8',2);
+    rect(230,407,54,53,4,'#214467','#9acdef',2);
+    for(let i=0;i<3;i++){
+      rect(234,413+14*i,46,9,1,'#0a243b');
+      disk(241,417+14*i,2.2,tint(aqua,.7+.3*sin(4*t+i)));
+      line([[251,417+i*14],[276,417+i*14]],'#5582a5',2)
+    }
+    // Brackets and heat sink behind the radiating face.
+    function quad(u,v,w,h,d,c,b,lw){
+      polygon([point(u,v,d),point(u+w,v,d),point(u+w,v+h,d),point(u,v+h,d)],c,b,lw)
+    }
+    for(let k=-17;k<1;k+=3)quad(-.035,-.028,1.07,1.056,k,'#0c3358','#578bba',1.6);
+    quad(-.035,-.028,1.07,1.056,0,'#1e4868','#b9ebff',2.6);
+    quad(-.01,-.01,1.02,1.02,1,'#051c32','#71d7ff',1);
+    for(let j=0;j<16;j++)for(let i=0;i<8;i++){
+      const u=i/8,v=j/16;
+      const amount=.58+.24*sin(t*2.6+u*4+v*6)+.09*cos(t*4-j*.8);
+      const c=topic===1&&j<8?gold:topic===2?colors[Math.floor(j*3/16)]:aqua;
+      quad(u+.009,v+.005,.107,.052,2,'#195585','#6bb6f1',.9);
+      quad(u+.021,v+.011,.083,.04,2,tint(c,amount),tint(pale,.65),.85)
+    }
+    for(const u of [0,1])for(const v of [0,1])glow(...point(u,v),7,7,pale,.94);
+  }
+  // Each path starts on the radiating face and ends exactly at the handset or UAV.
+  function beam(end,radius,col,spread,t,amount=1,offset=0,origin=null){
+    const start=origin||point(.55,.5+offset,4);
+    const dx=end[0]-start[0],dy=end[1]-start[1],len=Math.hypot(dx,dy);
+    g.save();g.translate(...start);g.rotate(Math.atan2(dy,dx));g.globalCompositeOperation='lighter';
+    const width=p=>radius*(1-p)**1.08+(2+spread)*p+8*sin(Math.PI*p);
+    for(let j=0;j<4;j++){
+      const k=.21+j*.26;
+      const fill=grad(0,0,len,0,tint(col,.012*amount),tint(col,.072*amount),tint(col,.16*amount));
+      const shape=[];
+      for(let i=0;i<=18;i++)shape.push([len*i/18,width(i/18)*k]);
+      for(let i=18;i>=0;i--)shape.push([len*i/18,-width(i/18)*k]);
+      polygon(shape,fill)
+    }
+    for(let i=0;i<46;i++){
+      const [a,b,c]=sparks[i],k=(a-.5)*2;
+      const pos=origin?start:point(.1+b*.83,.5+offset+radius*k/158,4);
+      const px=pos[0]-start[0],py=pos[1]-start[1];
+      g.beginPath();g.moveTo((px*dx+py*dy)/len,(py*dx-px*dy)/len);
+      g.bezierCurveTo(len*.29,width(.29)*k+4*sin(i*7+t),len*.7,width(.7)*k,len,spread*k);
+      stroke(tint(col,amount*(.06+.23*c**3)),.65+c*.72)
+    }
+    const rings=Math.max(3,Math.floor(len/59));
+    for(let i=0;i<rings;i++){
+      const p=(i/rings+t*.19)%1;
+      const r=width(p),a=sin(p*Math.PI)**.7*amount;
+      oval(len*p,0,r*.3,r,0,tint(col,.48*a),1.4);
+      oval(len*p,0,r*.3,r,0,tint(pale,.6*a),1.9,-1.35,1.35)
+    }
+    for(let i=0;i<Math.round(245*amount);i++){
+      const [a,b,c,d]=sparks[i],p=(a+t*(.21+.19*b))%1,k=2*c-1;
+      const X=len*p,Y=width(p)*k;
+      line([[X,Y],[Math.min(len,X+1+d**7*13),Y-k*2*d**7]],tint(i%4===0?pale:col,(.29+.67*d)*sin(p*Math.PI)**.4),.95+1.4*d**4)
+    }
+    glow(len*.72,0,len*.34,15,col,.22*amount);g.restore()
+  }
+  function phoneUser(x,y,c,t,size=1,style=0){
+    g.save();g.translate(x,y);g.scale(size,size);
+    const hair='#10223d',skin=grad(35,0,89,0,'#ffe0b7','#e8a181','#965651');
+    const coat=grad(43,0,112,0,tint(c,.99),['#257ebb','#7e67c6','#bd6b33'][style],'#132d52');
+    const pants=grad(46,0,108,0,'#658cb6','#29466a','#112748');
+    ground(71,174,70,c);
+    // Legs in a relaxed stance, shoes and far arm.
+    shape('M45 58L83 57 68 112 52 165 34 165 40 108Z',pants,'#70a0cb',1.4);
+    shape('M36 159L54 160 53 173 16 173Q12 167 22 165Z','#163454','#a0c7e1',1.5);
+    shape('M60 61L103 53 100 107 113 163 91 166 73 111Z',pants,'#819dbe',1.4);
+    shape('M91 161L112 159 115 172 74 174Q72 168 80 166Z','#152d49','#accee8',1.6);
+    shape('M45 -11Q33 12 34 25L17 15 10 25Q37 51 45 42L58 7Z','#29618c',tint(c,.65),1.5);
+    // Bent neck, profile and hair. The gaze points at the phone.
+    shape('M51 -46L80 -56 83 -19 61 -12 59 -30Z',skin);
+    if(style===1)shape('M77 -68Q115 -72 100 -45Q97 -34 111 -17Q75 -17 77 -68Z',hair,'#b4a9ff',1.3);
+    shape('M40 -60Q41 -83 64 -83Q85 -79 85 -58L76 -40 60 -29Q45 -24 43 -36L41 -41 35 -43 40 -51Z',skin,'#f2bda1',1.1);
+    shape('M37 -62Q26 -69 40 -79Q55 -95 77 -83Q98 -79 88 -51L79 -38 72 -39 69 -54 61 -46 55 -63Q46 -59 37 -62Z',hair,tint(c,.75),1.6);
+    shape('M67 -51Q73 -60 76 -51Q73 -42 68 -45Z',skin);
+    line([[41,-55],[49,-54]],hair,1.9);disk(44,-51,1.55,hair);
+    line([[41,-38],[46,-38]],'#814c50',1.1);
+    // Fitted jacket with a lit seam, hood, and folded sleeve.
+    shape('M58 -25Q73 -20 83 -30Q101 -27 104 4L106 64Q70 76 41 65L44 12Q41 -16 58 -25Z',coat,tint(c,.9),1.6);
+    shape('M54 -18L62 -14 52 59 47 58Z','#d2ebf1');
+    shape('M62 -21Q89 -42 100 -25L109 -9 85 -15Z',coat,tint(c,.84),1.3);
+    shape('M78 -4Q99 -5 96 15L75 50Q70 57 60 53L16 28 25 10 59 24Z',coat,tint(c,.95),1.8);
+    line([[62,25],[58,35]],'#205781',2);
+    line([[22,26],[29,13]],'#d2efff',2.6);
+    // Grip behind the phone, then the illuminated screen and thumb in front.
+    shape('M24 13L18 5 9 -3 -2 1 2 17 16 26Z',skin,'#ffd1a8');
+    g.save();g.rotate(-.28);
+    rect(-11,-24,22,43,4,'#04172b',tint(pale,.98),2.5);
+    rect(-8,-20,16,33,2,grad(0,-20,0,13,'#f0ffff',tint(c,1),'#2579ad'));
+    rect(-3,-20,6,2,1,'#082540');
+    for(let i=0;i<3;i++)rect(-6,-1-i*4,6+2*i,1.7,.6,'#174779');
+    disk(0,16,1.5,'#cff7ff');g.restore();
+    shape('M19 15L15 0Q13 -7 10 -3L10 8 3 11Q-2 14 4 17L10 20Z',skin);
+    for(let i=0;i<3;i++)line([[-9+i*1.3,6+i*4],[-4+i*1.3,5+i*4]],'#ffe4c3',2.8);
+    glow(-4,-8,38,42,c,.32);
+    for(let i=0;i<2;i++){
+      const p=(i*.5+t*.72)%1;
+      oval(0,-4,19+23*p,26+20*p,-.28,tint(c,.88*(1-p)),2.1,-2.8,-.93)
+    }
+    g.restore()
+  }
+  function drone(x,y,t,leak){
+    g.save();g.translate(x,y);g.rotate(.035*sin(1.6*t));
+    const metal=grad(0,-20,0,15,'#ebf9ff','#92bad8','#2b4e78','#091b3b');
+    glow(0,2,112,54,gold,.22);
+    for(const side of [-1,1]){
+      g.save();g.scale(side,1);
+      line([[24,13],[31,37],[50,37]],'#92b1c5',4);
+      for(const far of [true,false]){
+        const a=far?48:81,b=far?-24:1;
+        line([[17,1],[a,b+4]],'#102947',13);
+        line([[17,-3],[a,b+2]],far?'#709bbd':'#b6d2e9',6);
+        rect(a-8,b-9,16,18,4,metal,'#b6dbea',1);
+        const col=side===1?mint:'255,103,81';
+        glow(a,b+7,17,12,col,.85);disk(a,b+6,3,tint(col,1));
+        const spin=t*22*side+(far?1.57:0);
+        const R=far?32:37;
+        for(let i=0;i<3;i++)oval(a,b-13,R-i*4,5-i,0,tint(pale,.28),1.8);
+        for(let j=0;j<2;j++){
+          oval(a,b-13,R,5,0,'#e7f6ff',2,spin+j*Math.PI,spin+j*Math.PI+1.22);
+          line([[a,b-13],[a+cos(spin+j*Math.PI)*R,b-13+sin(spin+j*Math.PI)*5]],'#c1e3f7',3)
+        }
+        disk(a,b-13,3,'#d3ebfb')
       }
-      user(...T,aqua,f,t);
-      label(753,155,english?'User':'合法用户',aqua,-1);
-      user(697,392,gold,.3,t);
-      label(665,409,english?'Target':'感知目标',gold,-1)
-    }else{
-      const points=[[709,133],[800,274],[648,408]];
-      points.forEach(([x,y],i)=>{
-        const c=[aqua,lilac,gold][i];
-        beam([x,y],35,c,42*(1-f),(i-1)*-108*(1-f),t,.81,(i-1)*.25);
-        user(x,y,c,f,t);
-        label(x-25,y-20,(english?'User ':'用户 ')+(i+1),c,-1)
+      g.restore()
+    }
+    shape('M-45 -7L-28 -20 22 -20 45 -7 32 12 14 19 -20 19 -38 10Z',metal,'#c0dffa',2);
+    shape('M-44 -6L-24 -12 25 -12 43 -6 25 -1 -28 -1Z','#eff8ff');
+    rect(-18,9,36,22,5,'#0e2646','#6c9bbe',2);
+    disk(-2,20,10,'#759ac0');disk(-2,20,7,'#041528');disk(-5,17,2.6,'#b0e7ff');
+    rect(-26,3,51,4,2,'#102a48');rect(-21,3,12,3,1,'#ffbd56');rect(9,3,12,3,1,'#ffbd56');
+    if(leak>.01){
+      glow(-22,9,39,32,aqua,leak*.78);
+      oval(-2,20,13,13,0,tint(aqua,leak),2.5)
+    }
+    g.restore()
+  }
+  // Device-pixel-independent labels remain legible on narrow screens.
+  function tag(x,y,zh,en,c=pale,box=false,font=14){
+    const px=Math.min(18,Math.max(11,sx*font));
+    g.save();g.translate(x,y);g.scale(1/sx,1/sy);
+    g.font='600 '+px+'px "Segoe UI","Microsoft YaHei",sans-serif';
+    g.textAlign='center';g.textBaseline='middle';
+    const txt=english?en:zh,w=g.measureText(txt).width;
+    if(box)rect(-w/2-6,-px*.85,w+12,px*1.7,5,'#071a30ed',tint(c,.39),.9);
+    g.fillStyle=tint(c,.99);g.shadowColor='#020e22';g.shadowBlur=3;g.fillText(txt,0,0);g.restore()
+  }
+  function training(t,f){
+    const T=[685,286],R=[526,114];
+    for(let i=1;i<=4;i++)oval(...A,94*i,94*i,0,tint(blue,.28),1.15,-.37,.67);
+    for(let j=-2;j<=3;j++){
+      const angle=.147+j*.18;
+      g.setLineDash([5,8]);line([A,[A[0]+cos(angle)*389,A[1]+sin(angle)*389]],tint(blue,.38),1);g.setLineDash([])
+    }
+    const off=(1-f)*104*sin(2.45*t);
+    beam([T[0],T[1]+off],63,aqua,19*(1-f),t);
+    // XL-RIS is a separate reflecting surface, not the base-station antenna.
+    const b=.37+.45*f;
+    beam(R,21,lilac,5,t,b,-.24);
+    beam(T,17,lilac,0,t+.4,b,0,R);
+    g.save();g.translate(...R);g.rotate(.19);
+    rect(-58,-18,116,36,4,'#19284d','#aaa1f5',2);
+    for(let k=0;k<10;k++)for(let j=0;j<3;j++)
+      rect(-54+k*11,-14+j*10,9,8,1,tint(lilac,.48+.43*sin(j*.6+k*.7+t*2)**2));
+    g.restore();
+    phoneUser(...T,aqua,t,1.2);
+    tag(533,57,'XL-RIS','XL-RIS',lilac);
+    tag(776,146,'手机用户','Mobile user');
+    line([[775,171],[775,177]],tint(aqua,.85),2);
+    tag(499,369,'训练波束','Training beam',aqua,true)
+  }
+  function hybrid(t,f){
+    const T=[685,307],D=[763+6*sin(.85*t),136+6*cos(1.8*t)],leak=1-f;
+    // Both independent waveforms are on throughout the experiment.
+    beam(D,37,gold,4+leak*18,t,1,-.195);
+    beam(T,38,aqua,leak*13,t+.6,1,.205);
+    if(leak>.002){
+      const a=point(.57,.55,4),b=[D[0]-5,D[1]+19];
+      g.save();g.globalAlpha=leak;
+      // A weaker communication sidelobe reaches the sensing target.
+      for(let i=-4;i<=4;i++){
+        g.beginPath();g.moveTo(a[0],a[1]+i*3);
+        g.quadraticCurveTo(541,258+i*4,...b);
+        stroke(tint(aqua,.12),2.45)
+      }
+      g.setLineDash([11,7]);g.lineDashOffset=-t*59;
+      g.beginPath();g.moveTo(...a);g.quadraticCurveTo(541,258,...b);stroke(tint(aqua,.97),2.9);
+      g.setLineDash([]);
+      for(let i=0;i<5;i++){
+        const p=(t*.42+i*.2)%1,q=1-p;
+        const x=q*q*a[0]+2*q*p*541+p*p*b[0],y=q*q*a[1]+2*q*p*258+p*p*b[1];
+        glow(x,y,13,11,aqua,.72);disk(x,y,2.2,'#dcffff')
+      }
+      tag(537,221,'通信泄漏','Data leakage','255,156,139',true);
+      g.restore()
+    }
+    drone(...D,t,leak);phoneUser(...T,aqua,t,1.07);
+    tag(750,51,'感知目标 · 无人机','UAV target');
+    line([[607,380],[607,363],[664,326]],tint(aqua,.67),1.6);
+    tag(607,406,'通信用户','Mobile user');
+    tag(489,110,'雷达波束','Radar beam',gold,true);
+    tag(490,339,'通信波束','Data beam',aqua,true);
+  }
+  function split(t){
+    const n=['₁','₂','₃'];
+    const half=Math.min(126,Math.max(119,48/sx));
+    rect(504-half,54,2*half,221,14,'#081b35f5','#739dc99c',1.5);
+    tag(504,82,'消息拆分','Message split',pale);
+    for(let k=0;k<3;k++){
+      const y=124+k*41;
+      const h=ease((t-.25*k)/.88);
+      const c=colors[k];
+      tag(504-half*.76,y,'W'+n[k],'W'+n[k],c);
+      tag(504-half*.36,y,'→','→',pale);
+      g.save();g.globalAlpha=.25+.75*h;
+      tag(504+half*(.11-.09*h),y,'C'+n[k],'C'+n[k],mint);
+      tag(504+half*(.64+.11*h),y,'P'+n[k],'P'+n[k],c);
+      tag(504+half*.38,y,'+','+',pale);
+      g.restore()
+    }
+    g.save();g.globalAlpha=.28+.72*ease((t-1.1)/.68);
+    tag(504,248,'C₁ C₂ C₃ → C','C₁ C₂ C₃ → C',mint);
+    g.restore()
+  }
+  function rsma(t,stage,elapsed){
+    const phones=[[650,128,.65],[748,269,.75],[566,358,.79]];
+    const ids=['₁','₂','₃'];
+    // The common stream is broadcast once over the whole sector. Private
+    // beams share its time/frequency resource. SIC is local to each phone.
+    if(stage!==0){
+      const phi=-.324,theta=.54;
+      g.save();g.translate(...A);g.beginPath();g.moveTo(0,0);g.arc(0,0,493,phi,theta);g.closePath();
+      const fan=g.createRadialGradient(0,0,45,0,0,498);
+      fan.addColorStop(0,tint(mint,.026));fan.addColorStop(.61,tint(mint,.21));fan.addColorStop(1,tint(mint,.015));
+      g.fillStyle=fan;g.fill();
+      for(let i=0;i<6;i++){
+        const u=(i/6+t*.18)%1;
+        const r=60+432*u;
+        oval(0,0,r,r,0,tint(mint,.74*sin(u*Math.PI)),2.8,phi,theta);
+        for(let k=0;k<5;k++)disk(r*cos(phi+.2*k),r*sin(phi+.2*k),2,tint(mint,.66*sin(u*Math.PI)))
+      }
+      g.restore();
+      phones.forEach(([x,y],i)=>{
+        beam([x,y],21,colors[i],0,t+i*.16,.84,(i-1)*.24);
+        // One common wavefront reaches each receiver at a different distance.
+        const d=Math.hypot(x-A[0],y-A[1]);
+        for(let j=0;j<6;j++){
+          const r=60+432*((j/6+t*.18)%1);
+          if(r>d||r<80)continue;
+          const [px,py]=lerp(A,[x,y],r/d);
+          glow(px,py,14,14,mint,.96);disk(px,py,3.5,'#84ffb7');
+          if(r>d-37)oval(x,y,32,32,0,tint(mint,(d-r)/37),3)
+        }
       });
     }
-    label(248,148,topic===0?'XL-RIS':(english?'Array':'天线阵列'),blue,1);
+    phones.forEach(([x,y,s],i)=>phoneUser(x,y,colors[i],t,s,i));
+    const centers=[[654,52],[800,427],[474,438]];
+    for(let k=0;k<3;k++){
+      const [x,y]=centers[k];
+      const id=ids[k],number=k+1;
+      if(stage<2)tag(x,y,'用户 '+number,'User '+number,colors[k]);
+      else{
+        const status=elapsed<2?['解 C','Decode C']:elapsed<4?['消除 C','Cancel C']:['C'+id+' + P'+id,'C'+id+' + P'+id];
+        tag(x,y,...status,elapsed<4?mint:colors[k],true);
+      }
+    }
+    if(stage===0)split(elapsed);
+    else{
+      tag(484,88,'公共流 C','Common C',mint,true);
+      for(let k=0;k<3;k++){
+        const [x,y]=lerp(A,phones[k],k===2?.52:.59);
+        tag(x,y+[-10,0,22][k],'P'+ids[k],'P'+ids[k],colors[k],true)
+      }
+    }
+  }
+  const spans=[[0,3.1,5.1,12],[0,4.4,6.6,14],[0,4.5,10.5,18.5]];
+  let held=-1, elapsed=0;
+  function draw(){
+    const t=time, stops=spans[topic], stage=held>=0?held:elapsed<stops[1]?0:elapsed<stops[2]?1:2;
+    const sub=held<0?elapsed-stops[stage]:(elapsed-stops[stage])%(stops[stage+1]-stops[stage]);
+    const f=stage===0?0:stage===2?1:ease(sub/(stops[2]-stops[1]));
+    const key=topic===2&&stage===2?(sub<2?2:sub<4?3:4):stage;
+    if(key!==phase){phase=key;onPhase(key)}
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.drawImage(back,0,0);
+    g.scale(W/1000,H/620);g.lineJoin='round';g.lineCap='round';
+    tower(t);
+    if(topic===0)training(t,f);
+    else if(topic===1)hybrid(t,f);
+    else rsma(t,stage,sub);
+    tag(302,52,'基站天线阵列','BS array',pale);
+    line([[305,77],[305,100],[293,112]],'#95cdee',1.5);
     const mask=g.createLinearGradient(0,0,1000,0);
-    mask.addColorStop(0,'transparent');mask.addColorStop(.19,'#000');mask.addColorStop(.89,'#000');mask.addColorStop(1,'transparent');
+    mask.addColorStop(0,'transparent');mask.addColorStop(.16,'#000');mask.addColorStop(.899,'#000');mask.addColorStop(1,'transparent');
     g.globalCompositeOperation='destination-in';g.fillStyle=mask;g.fillRect(0,0,1000,620);
     const fade=g.createLinearGradient(0,0,0,620);
-    fade.addColorStop(0,'transparent');fade.addColorStop(.1,'#000');fade.addColorStop(.79,'#000');fade.addColorStop(1,'transparent');
+    fade.addColorStop(0,'transparent');fade.addColorStop(.04,'#000');fade.addColorStop(.81,'#000');fade.addColorStop(1,'transparent');
     g.fillStyle=fade;g.fillRect(0,0,1000,620);g.globalCompositeOperation='source-over'
   }
   function resize(){
@@ -233,18 +438,30 @@ function createField(canvas, onPhase, onNext) {
   function step(now){
     if(!playing||!shown)return;
     if(!last||now-last>=32){
-      time+=last?Math.min(.09,(now-last)/1000):0;last=now;
-      if(time>=12){time=0;if(auto)onNext()}
+      const stepTime=last?Math.min(.09,(now-last)/1000):0;last=now;
+      time+=stepTime;elapsed+=stepTime;
+      if(held<0&&elapsed>=spans[topic][3]){
+        elapsed=0;
+        if(auto)onNext();
+      }
       draw()
     }
     frame=requestAnimationFrame(step)
   }
   function update(){cancelAnimationFrame(frame);last=0;if(shown&&playing)frame=requestAnimationFrame(step)}
-  time=4.8;resize();
+  elapsed=5.5;resize();
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;update()},{threshold:.08}).observe(canvas);
   return {
-    choose(n,reset=true,manual=false){topic=n;if(manual)auto=false;if(reset)time=playing?0:5;phase=-1;draw()},
+    choose(n,reset=true,manual=false){
+      topic=n;held=-1;if(manual)auto=false;
+      if(reset)elapsed=playing?0:spans[n][2]+5;
+      phase=-1;draw()
+    },
+    inspect(index){
+      auto=false;held=index;elapsed=index<0?0:spans[topic][index]+(playing?0:1.6);
+      phase=-1;draw()
+    },
     language(en){english=en;phase=-1;draw()},
     play(go){playing=go;update()}
   }

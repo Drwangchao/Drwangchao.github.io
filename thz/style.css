@@ -1,3 +1,8 @@
+@media(min-width:1025px){#field{height:calc(100% - 22px);top:6px}}
+@keyframes signal{0%,50%,100%{opacity:.5}20%{opacity:1;filter:drop-shadow(0 0 4px var(--ice))}}
+.chain.active svg{animation:signal 2.4s infinite}
+.chain.active svg:nth-of-type(2){animation-delay:.35s}
+.chain.active svg:nth-of-type(3){animation-delay:.7s}
 *{box-sizing:border-box}
 :root{--ink:#101e33;--muted:#546479;--sea:#026e87;--ice:#61edfc;--edge:#dce5ec;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 html{scroll-behavior:smooth}
@@ -188,6 +193,45 @@ footer{font-size:12px}footer b{padding:0 4px}
 .home{display:none}.actions{gap:17px}.actions a{font-size:13px;gap:7px}.primary{padding:10px 12px}
 .scrub{gap:6px;font-size:12px}.scrub strong{min-width:4.5em;font-size:12px}
 #readout{padding:9px 6px;gap:5px}#readout b{font-size:14px}#readout small{font-size:11px}
+}
+.hero{min-height:clamp(503px,40vw,600px)}
+.intro{padding:48px 0}
+#stages{display:flex;align-items:center;margin-top:18px;gap:6px;pointer-events:auto;flex-wrap:wrap}
+#stages button{font-size:14px;line-height:1.5;padding:7px 11px;border:1px solid #456179;color:#d3e3f8;border-radius:6px}
+#stages button[aria-pressed=true],#stages button:hover{border-color:#62ecff;background:#103b50;color:var(--ice)}
+.actions{margin-top:22px}
+.chain{position:absolute;right:6.35%;left:6%;bottom:69px;display:flex;align-items:center;justify-content:center;gap:clamp(6px,.8vw,14px);color:#d6eeff;font-size:clamp(13px,1vw,16px)}
+.chain span{padding:4px 8px;background:#112e49;border:1px solid #487696;border-radius:5px}
+.chain svg{color:var(--ice);stroke-width:2}
+.display{bottom:17px;left:6%;justify-content:flex-end;gap:10px}
+.mode{margin-right:auto;font-size:14px;letter-spacing:0}
+#multiStudy{display:flex;gap:22px;margin:-14px 0 26px;border-bottom:1px solid var(--edge)}
+#multiStudy button{color:#546479;font-size:15px;padding:8px 0}
+#multiStudy [aria-pressed=true]{color:var(--sea);border-bottom:2px solid;font-weight:600}
+@media(min-width:681px) and (max-width:1024px){
+  .hero{min-height:460px}
+  #stages button{font-size:13px;padding:6px 8px}
+  .chain{left:3%;right:3%;font-size:12px;gap:4px}
+  .chain span{padding:4px 5px}
+  .mode{font-size:12px}
+  #field{height:calc(100% - 34px);top:4px}
+}
+@media(max-width:680px){
+  .intro{padding:33px 0 0}.hero{min-height:0}
+  #stages{margin-top:12px}#stages button{padding:6px 9px;font-size:13px}
+  .actions{margin-top:16px}
+  .art{height:clamp(326px,89vw,469px);margin-bottom:6px}
+  #field{height:calc(100% - 40px);top:6px}
+  .chain{font-size:clamp(11px,3vw,14px);right:2%;left:2%;bottom:51px;gap:1.5vw}
+  .chain span{padding:3px 4px}
+  .chain:lang(en){gap:3px;font-size:11px}
+  .display{left:5%;right:5%;bottom:7px;gap:7px}
+  .mode{font-size:12px;gap:6px}
+  #multiStudy button{font-size:13px}
+}
+@media(max-width:370px){
+  .chain,.chain:lang(en){font-size:10px;gap:2px}.chain span{padding:3px}
+  .mode{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}
