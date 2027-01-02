@@ -5,7 +5,7 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const chapters=[...document.querySelectorAll('.chapter')];
 const studies=[
   {
-    doi:'10.1109/ICCWorkshops63917.2026.11586504', fig:'5', venue:'ICC Workshops 2026', x:[-5,-2.5,0,2.5,5,7.5,10], unit:'dB', ticks:[-16,-14,-12,-10,-8,-6], at:2,
+    x:[-5,-2.5,0,2.5,5,7.5,10], unit:'dB', ticks:[-16,-14,-12,-10,-8,-6], at:2,
     lead:['<strong>波束训练</strong>要先找到能接收信号的阵元。在 30 GHz 近场仿真中，联合分析多条传播路径，让弱信号下的信道估计更准确，为波束聚焦提供依据。',
           '<strong>Beam training</strong> starts by finding which elements receive a signal. In a 30 GHz near-field simulation, combining observations from multiple paths improved channel estimates even when one path faded.'],
     phases:[['逐径估计','联合识别可见区域','共享可见区域'],['Separate paths','Combining observations','Shared visibility']],
@@ -19,9 +19,9 @@ const studies=[
     option:['观测方式','Estimation'], choices:[],
     names:[['联合估计','逐径估计'],['Joint','Separate']],
     data:[[[-10.7,-12.7,-13.5,-14,-14.5,-14.7,-14.8],[-7.7,-8.8,-10.1,-10.9,-11.4,-11.8,-12.2]]],
-    note:['图 5 的图题和正文说明横轴为信噪比，原图横轴文字与图 4 互换。这里按图题和正文读取。约 3 dB 来自论文对图 4 收敛结果的总结，指标为信道估计误差。','The horizontal labels in Figs. 4 and 5 appear interchanged. Following the caption and discussion, Fig. 5 is plotted against SNR. The headline of about 3 dB is the authors’ summary of channel estimation gains in Fig. 4.']
+    note:['横轴为信噪比。约 3 dB 表示算法收敛后信道估计误差的降幅，具体数值随信噪比而变化。','The horizontal axis shows the signal-to-noise ratio (SNR). The reduction in channel estimation error after convergence is about 3 dB. The exact gain varies with SNR.']
   },{
-    doi:'10.1109/GLOBECOM59602.2025.11432723', fig:'3', venue:'GLOBECOM 2025', x:[25,30,35,40,45], unit:'dBm', ticks:[0,0.5,1,1.5,2,2.5,3,3.5], at:3,
+    x:[25,30,35,40,45], unit:'dBm', ticks:[0,0.5,1,1.5,2,2.5,3,3.5], at:3,
     lead:['<strong>混合预编码优化</strong>让基站同时传送数据和探测无人机。优化前，部分通信信号会泄漏到无人机。联合调整数字和模拟预编码器后，青色通信波束对准手机，金色雷达波束对准无人机。','<strong>Hybrid precoding</strong> lets a base station communicate and sense at once. Initially some data reaches the drone. Joint digital and analog precoding directs the cyan data beam to the phone and the gold radar beam to the drone.'],
     phases:[['优化前 · 通信信号泄漏','联合调整数字与模拟权值','优化后 · 双波束分离'],['Before · data leakage','Optimizing both precoders','After · separated beams']],
     type:['近场通感一体化  /  0.4–0.4385 THz','Near-field ISAC  /  0.4–0.4385 THz'],
@@ -29,28 +29,28 @@ const studies=[
     how:['系统既要探测目标，也要防止目标窃听。复值神经网络（CVNN）联合设计模拟波束和感知波形，再通过低维矩阵分解构造数字预编码器。训练时同时考虑保密速率和目标定位精度约束。',
          'The sensing target could also listen in. A complex-valued neural network (CVNN) designs the analog beams and sensing waveform together. A low-dimensional factorization supplies the digital precoder. Training balances secrecy rate with a constraint on localization accuracy.'],
     setup:['3 个基站协同服务 3 名用户并感知 3 个目标，每站 128 根天线。动画用一架无人机示意感知目标，分离的波束代表理想指向，实际抑制效果以保密速率衡量。','Three base stations with 128 antennas each serve three users and sense three targets. The drone is an illustrative sensing target. The separated beams depict ideal steering. Secrecy rate measures performance.'],
-    methods:['比较 4 条射频链的 CVNN 与 16 条射频链的交替最小化算法（AltMin）。保密速率越高越好。论文中仅用 4 条射频链的 AltMin 在这组条件下保密速率为零。','Compare CVNN with 4 RF chains against alternating minimization (AltMin) with 16. Higher secrecy rates are better. In this experiment AltMin using only 4 chains achieved zero secrecy rate.'],
+    methods:['比较 4 条射频链的 CVNN 与 16 条射频链的交替最小化算法（AltMin）。保密速率越高越好。在这组条件下，AltMin 仅用 4 条射频链时，保密速率为零。','Compare CVNN with 4 RF chains against alternating minimization (AltMin) with 16. Higher secrecy rates are better. In this experiment AltMin using only 4 chains achieved zero secrecy rate.'],
     y:['可达保密速率 (bit/s/Hz)','Secrecy rate (bit/s/Hz)'], slider:['发射功率','Transmit power'],
     option:['子载波数','Subcarriers'], choices:[3,6],
     names:[['CVNN · 4 条','AltMin · 16 条'],['CVNN · 4 RF','AltMin · 16 RF']],
     data:[[[.67,1.39,1.99,2.72,3],[.84,1.39,1.78,1.9,1.85]],[[.39,.88,1.55,2.28,2.53],[.46,.86,1.23,1.39,1.35]]],
-    note:['图 3 的两组曲线按子载波数配对，射频链数从 16 变为 4。不同功率下两种方法各有差异，低功率点的 CVNN 速率可能略低。','Curves in Fig. 3 are matched by subcarrier count. The comparison changes the number of RF chains from 16 to 4. At low power CVNN can deliver a slightly lower secrecy rate.']
+    note:['两组曲线的子载波数相同，射频链数分别为 16 条和 4 条。不同功率下两种方法各有差异，低功率点的 CVNN 速率可能略低。','Both curves use the same number of subcarriers. The comparison changes the number of RF chains from 16 to 4. At low power CVNN can deliver a slightly lower secrecy rate.']
   },{
-    doi:'10.1109/TCOMM.2025.3626023', fig:'7', venue:'IEEE Transactions on Communications 2026', x:[3,4,5,6,7,8], unit:'', ticks:[10,12,14,16,18,20,22,24], at:3,
+    x:[3,4,5,6,7,8], unit:'', ticks:[10,12,14,16,18,20,22,24], at:3,
     lead:['<strong>速率分拆多址接入（RSMA）</strong>把每位用户的消息拆成两部分。基站将绿色的公共部分合并编码成一条公共流 C，分别编码三位用户的私有部分。','<strong>Rate-splitting multiple access (RSMA)</strong> splits each message in two. The green parts form one common stream C. The other parts form three private streams.'],
     phases:[['消息拆分 · 合并公共部分','公共流与私有流同时发射','手机先解码公共流 C','串行干扰消除 · 减去 C','解私有流，重组各自消息'],['Split messages and combine C','Transmit all streams together','Decode common stream C','Cancel C at each receiver','Decode and reassemble']],
     type:['下行 RSMA  /  20 dBm','Downlink RSMA  /  20 dBm'],
     title:['用户怎样从混合信号里读出自己的消息？','How does a user recover its message?'],
     how:['以用户 1 为例，基站把消息 W₁ 拆成 C₁ 和 P₁，将 C₁、C₂、C₃ 合并编码为公共流 C。三部手机都先解出 C，再从接收信号里减去它。用户 1 随后解码自己的私有流，把其他私有流当作噪声，最后用 C₁ 和 P₁ 还原 W₁。','For user 1 the transmitter splits W₁ into C₁ and P₁. It jointly encodes C₁, C₂ and C₃ into common stream C. All phones decode and subtract C. Phone 1 then decodes its private stream, treating the other private streams as noise, and combines C₁ with P₁ to recover W₁.'],
-    setup:['首屏用混合预编码基站示意三用户收发过程。图 7 单独评估下行 RSMA 预编码算法，基站使用 6 根天线，发射功率为 20 dBm，用户数从 3 增至 8。','The animation illustrates three users and a hybrid transmitter. The separate RSMA study in Fig. 7 uses six transmit antennas, 20 dBm and three to eight users.'],
+    setup:['首屏用混合预编码基站示意三用户收发过程。仿真单独评估下行 RSMA 预编码算法，基站使用 6 根天线，发射功率为 20 dBm，用户数从 3 增至 8。','The animation illustrates three users and a hybrid transmitter. The RSMA simulation uses six transmit antennas, 20 dBm and three to eight users.'],
     methods:['深度展开网络 AIDLN 学习如何更新预编码权值。切换基准，可比较它与 ADMM 或固定迭代次数的 WMMSE 算法的平均和速率。公共流的速率只计一次。','AIDLN learns how to update precoding weights. Compare its average sum rate with ADMM or a fixed-iteration WMMSE solver. The common rate is counted only once.'],
     y:['平均和速率 (bit/s/Hz)','Sum rate (bit/s/Hz)'], slider:['用户数','Users'],
     option:['基准','Baseline'], choices:['ADMM','WMMSE'],
     names:[['AIDLN','ADMM'],['AIDLN','ADMM']],
     data:[[[14,17.2,19.5,21.3,22.3,22.3],[13.4,14.7,12.8,14.4,16.3,15.7]],[[14,17.2,19.5,21.3,22.3,22.3],[14,16.9,18.8,20.4,21.6,22.5]]],
-    note:['三种方法都使用 RSMA。差值反映同一接入方式下的预编码算法差异。图 7 中 AIDLN 在 4 至 7 名用户时优于固定迭代次数的 WMMSE，8 名用户时略低。','All methods use RSMA. Differences reflect the choice of precoder. With four to seven users AIDLN beats fixed-iteration WMMSE. For eight it is slightly lower.']
+    note:['三种方法都使用 RSMA。差值反映同一接入方式下的预编码算法差异。AIDLN 在 4 至 7 名用户时优于固定迭代次数的 WMMSE，8 名用户时略低。','All methods use RSMA. Differences reflect the choice of precoder. With four to seven users AIDLN beats fixed-iteration WMMSE. For eight it is slightly lower.']
   },{
-    doi:'10.1109/MNET.2026.3686182', fig:'4(a)', venue:'IEEE Network 2026', x:[3,4,5,6], unit:'', ticks:[20,40,60,80,100,120,140], at:3,
+    x:[3,4,5,6], unit:'', ticks:[20,40,60,80,100,120,140], at:3,
     lead:['<strong>多用户复用</strong>让多个用户共享频谱。基站切换流体天线的发射位置，避开强干扰区域。在每小区 6 名用户的仿真中，传完全部数据的时间缩短约四成。',
           '<strong>Multi-user multiplexing</strong> lets users share spectrum. Switching antenna ports helps avoid interference. In a six-user-per-cell simulation, serving all users took about 40% less time.'],
     phases:[['固定端口传输','切换发射端口','多用户协同传输'],['Fixed ports','Switching ports','Coordinated delivery']],
@@ -64,7 +64,7 @@ const studies=[
     option:['预测步数','Prediction steps'], choices:[0,5,10],
     names:[['流体天线','固定天线'],['Fluid antennas','Fixed antennas']],
     data:[[[38,47,58,65],[50,64,82,106]],[[39,51,60,71],[55,70,90,116]],[[42,54,64,79],[59,76,96,124]]],
-    note:['图 4(a) 在相同预测步数下对比两类天线。约 40% 是论文对 6 名用户场景的概括。交互读数由对应曲线的时隙数计算，不包含额外控制信令耗时。','Fig. 4(a) compares antenna types at the same prediction horizon. About 40% is the paper’s summary for six users. The interactive percentages use the plotted slot counts and exclude additional control signaling time.']
+    note:['约 40% 的时间降幅对应每小区 6 名用户的场景。交互读数按两种天线所需的时隙数计算，不包含额外的控制信令耗时。','The reduction of about 40% applies to six users per cell. The percentages are calculated from the slot counts for each antenna type and exclude extra control signaling time.']
   }
 ];
 let lang=0,topic=0,variant=0,idx=studies[0].at;
@@ -174,13 +174,12 @@ function study(){
   chapters.forEach((el,i)=>el.setAttribute('aria-pressed',i===topic));
   buttons('study',0,2,topic,choose);
   for(const [id,name] of Object.entries({type:'type',caseTitle:'title',how:'how',setup:'setup',methods:'methods',axis:'y',xLabel:'slider',variantText:'option'}))$(id).textContent=pick(s[name]);
-  $('source').href='https://doi.org/'+s.doi;$('source').innerHTML=s.venue+tr(' · 图 ',' · Fig. ')+s.fig+icon('out');
   $('point').max=s.x.length-1;$('point').value=idx;
   $('point').setAttribute('aria-label',pick(s.slider));
   $('variantLabel').hidden=!s.choices.length;
   $('variant').replaceChildren(...s.choices.map((n,i)=>new Option(n,i)));
   $('variant').selectedIndex=variant;
-  $('notes').textContent=tr('曲线按原论文仿真图近似读数重绘，连线仅用于展示趋势。','Data points are approximate readings of published simulation plots. Connecting lines show trends. ')+pick(s.note);
+  $('notes').textContent=tr('图中数值为仿真结果的近似读数，连线仅表示变化趋势。','The plotted values are approximate simulation results. Lines show trends only. ')+pick(s.note);
   $('chart').setAttribute('aria-label',pick(s.y)+' / '+pick(s.slider));
   renderData();playback(sweepOn);
 }

@@ -18,7 +18,7 @@ h1,h2,h3,h4,p,dl,dd{margin:0}
 .night{background:#060e1d;color:#f7fbff;position:relative;isolation:isolate;overflow:hidden}
 .night:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 45%,#0b294b 0,transparent 54%),linear-gradient(120deg,#081728 0%,transparent 38%,#051121 75%)}
 header{background:white;position:relative;z-index:2}
-.bar,nav,.partners,.actions,.actions a,.home,#lang,.display,.mode,.circle,.topic,.heading,.switcher,.chartHead,.scrub,#readout,footer .wrap,footer a,#source{display:flex;align-items:center}
+.bar,nav,.partners,.actions,.actions a,.home,#lang,.display,.mode,.circle,.topic,.heading,.switcher,.chartHead,.scrub,#readout,footer .wrap,footer a{display:flex;align-items:center}
 .bar{height:86px;gap:32px}
 .partners{gap:24px;margin-right:auto}
 .partners i{height:37px;width:1px;background:#cdd3de}
@@ -81,11 +81,9 @@ h2{font-size:clamp(30px,2.9vw,44px);line-height:1.3;margin-top:10px;letter-spaci
 .tag{font:600 13px/1.5 var(--mono);color:var(--sea);letter-spacing:.035em}
 h3{font-size:clamp(24px,2.2vw,33px);line-height:1.45;letter-spacing:-.02em;margin:13px 0 18px;text-wrap:balance}
 #how{color:#41566c;line-height:1.95;text-wrap:pretty}
-dl{margin:23px 0 26px;font-size:14px;border-top:1px solid var(--edge)}
+dl{margin-top:23px;font-size:14px;border-top:1px solid var(--edge)}
 dt{margin:15px 0 3px;font-weight:650}
 dd{color:var(--muted);line-height:1.75}
-#source{color:var(--sea);font-size:14px;gap:8px;font-weight:600;max-width:fit-content}
-#source:hover{text-decoration:underline}
 .plot{min-width:0;border-radius:16px;border:1px solid var(--edge);padding:26px 30px 20px;box-shadow:0 12px 40px #10294408}
 .chartHead{gap:12px;flex-wrap:wrap}
 h4{font-size:18px;font-weight:630}
