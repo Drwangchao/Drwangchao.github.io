@@ -5,17 +5,17 @@ title: "Project"
 excerpt: "NSFC–RS 中英合作项目 · 西安电子科技大学与伦敦大学学院联合开展太赫兹通信研究。"
 ---
 <style>
-  .project-index{max-width:1180px;margin:0 auto;padding:clamp(42px,7vw,105px) clamp(20px,4vw,54px) 68px}
+  .project-index{max-width:1180px;margin:0 auto;padding:clamp(30px,3.6vw,52px) clamp(20px,4vw,54px) 68px}
   .project-index h1{display:flex;gap:14px;align-items:center;margin:0 0 25px;font-size:1.16em;letter-spacing:.01em}
   .project-index h1:before{content:"";width:34px;height:3px;background:#0d91a4}
-  .joint-project{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(108deg,#fff 35%,#eff9fd);color:#112b47;border-block:1px solid #cbdfe7;padding:clamp(36px,6vw,78px) clamp(20px,4vw,56px)}
+  .joint-project{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(108deg,#fff 35%,#eff9fd);color:#112b47;border-block:1px solid #cbdfe7;padding:clamp(26px,3vw,42px) clamp(20px,4vw,56px)}
   .joint-project h2{margin:0;padding:0;border:0;font-size:clamp(27px,3.1vw,42px);line-height:1.45;color:#123957;letter-spacing:-.02em}
   .joint-project h2 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.44em}
   .joint-project h2 a:after{position:absolute;content:"";inset:0}
   .joint-project h2 a:is(:hover,:focus-visible){color:#007587;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}
   .joint-project h2 svg{color:#007e94;width:.9em;height:.9em;transition:transform .22s}
   .joint-project h2 a:hover svg{transform:translateX(5px)}
-  .joint-project .project-logos{display:flex;gap:clamp(16px,2.1vw,30px);margin:28px 0 36px;align-items:center}
+  .joint-project .project-logos{display:flex;gap:clamp(16px,2.1vw,30px);margin:22px 0 24px;align-items:center}
   .project-logos img{display:block;width:auto;height:clamp(35px,5vw,60px)}
   .project-logos img:last-child{height:clamp(25px,3.6vw,43px)}
   .project-logos i{width:1px;height:42px;background:#ccd6e3}
@@ -27,13 +27,32 @@ excerpt: "NSFC–RS 中英合作项目 · 西安电子科技大学与伦敦大�
     .joint-project p{max-width:74%}
   }
   @media(max-width:630px){
-    .joint-project{background:linear-gradient(#fff 42%,#ecf9ff);padding:28px 12px 0}
+    .joint-project{background:linear-gradient(115deg,#fff 58%,#ecf9ff);padding:24px 12px}
     .joint-project h2{font-size:clamp(19px,6vw,30px)}
     .joint-project .project-logos{gap:4vw;margin:20px 0 23px}
     .project-logos i{height:7.4vw}
     .project-logos img{height:9vw}.project-logos img:last-child{height:6.4vw}
     .joint-project p{max-width:100%;font-size:15px;text-wrap:balance}.joint-project .project-meta{font-size:13px}
-    .project-wave{display:block;position:relative;right:auto;top:auto;transform:none;width:112%;margin:-5% 0 -11% -10%;opacity:1}
+    .project-wave{right:-18%;opacity:.13;width:80%}
+  }
+  .project-exchange{margin-top:clamp(30px,3.8vw,52px)}
+  .exchange-intro{display:flex;align-items:center;gap:clamp(30px,5vw,70px);margin-bottom:24px}
+  .exchange-intro h2{display:flex;align-items:center;gap:14px;flex:none;font-size:clamp(22px,2vw,29px);line-height:1.45;border:0;margin:0;padding:0}
+  .exchange-intro h2:before{content:"";display:block;height:3px;width:34px;background:#0d91a4}
+  .exchange-intro p{margin:0;font-size:clamp(15px,1.24vw,17px);line-height:1.85;text-wrap:pretty}
+  .exchange-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.3vw,18px)}
+  .exchange-photos a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:6px;cursor:zoom-in;background:#e5edf2}
+  .exchange-photos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+  .exchange-photos a:focus-visible{outline:3px solid #0d91a4;outline-offset:4px}
+  .exchange-photos a:after{content:"";position:absolute;inset:auto 12px 12px auto;width:34px;height:34px;border-radius:50%;background:#0c253bc9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.8'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center/21px no-repeat;opacity:0}
+  .exchange-photos a:is(:hover,:focus-visible):after{opacity:1}
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .exchange-photos a:hover img{transform:scale(1.035)}
+  }
+  @media(max-width:840px){
+    .exchange-intro{display:block;margin-bottom:18px}
+    .exchange-intro p{margin-top:10px}
+    .exchange-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 </style>
 <main class="project-index">
@@ -68,4 +87,30 @@ excerpt: "NSFC–RS 中英合作项目 · 西安电子科技大学与伦敦大�
       <circle cx="362" cy="188" r="21" stroke="#1678a5"/><circle cx="362" cy="188" r="8" fill="#097699" stroke="#fff" stroke-width="3"/>
     </svg>
   </article>
+  <section class="project-exchange" lang="zh-CN" aria-labelledby="exchange-title">
+    <div class="exchange-intro">
+      <h2 id="exchange-title">中英学术交流</h2>
+      <p>西安电子科技大学与伦敦大学学院的师生定期开展线下学术交流。双方通过专题报告和面对面研讨，分享流体天线系统的研究进展，讨论多用户接入方案与仿真结果。</p>
+    </div>
+    <div class="exchange-photos">
+      <a class="image-popup" href="/images/project-exchange/fas-seminar.jpg" title="流体天线系统的研究进展与开放问题" aria-label="放大查看流体天线系统的研究进展与开放问题">
+        <img src="/images/project-exchange/fas-seminar.jpg" width="1706" height="1279" alt="线下学术报告现场，投影展示流体天线设备和报告主题" decoding="async">
+      </a>
+      <a class="image-popup" href="/images/project-exchange/multiple-access.jpg" title="流体天线多址接入原理" aria-label="放大查看流体天线多址接入原理">
+        <img src="/images/project-exchange/multiple-access.jpg" width="1706" height="1279" alt="报告人结合两个终端的示意图讲解流体天线多址接入" decoding="async">
+      </a>
+      <a class="image-popup" href="/images/project-exchange/results-comparison.jpg" title="不同方案的初步结果对比" aria-label="放大查看不同方案的初步结果对比">
+        <img src="/images/project-exchange/results-comparison.jpg" width="1706" height="1279" alt="报告人对照投影上的两组曲线讲解初步研究结果" decoding="async">
+      </a>
+      <a class="image-popup" href="/images/project-exchange/interference-analysis.jpg" title="双用户场景中的信号与干扰" aria-label="放大查看双用户场景中的信号与干扰">
+        <img src="/images/project-exchange/interference-analysis.jpg" width="1706" height="1279" alt="报告人指向双用户示意图中的信号传播路径" decoding="async" loading="lazy">
+      </a>
+      <a class="image-popup" href="/images/project-exchange/research-discussion.jpg" title="面对面研讨" aria-label="放大查看面对面研讨">
+        <img src="/images/project-exchange/research-discussion.jpg" width="1920" height="1080" alt="两位研究人员在会议室里一起查看笔记本电脑上的内容" decoding="async" loading="lazy">
+      </a>
+      <a class="image-popup" href="/images/project-exchange/two-user-example.jpg" title="双用户接入案例讲解" aria-label="放大查看双用户接入案例讲解">
+        <img src="/images/project-exchange/two-user-example.jpg" width="1706" height="1279" alt="报告人面向听众介绍流体天线多址接入案例" decoding="async" loading="lazy">
+      </a>
+    </div>
+  </section>
 </main>
