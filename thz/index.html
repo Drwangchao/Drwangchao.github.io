@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060e1d">
   <title>太赫兹可靠通信 | 西安电子科技大学与伦敦大学学院联合研究成果</title>
-  <meta name="description" content="西安电子科技大学与伦敦大学学院中英合作研究项目。通过动态波束演示和论文仿真曲线，探索波束训练、混合预编码优化与多用户复用。">
+  <meta name="description" content="西安电子科技大学与伦敦大学学院中英合作研究项目。通过街景科普动画、动态波束演示和仿真曲线，探索波束训练、混合预编码优化与多用户复用。">
   <link rel="canonical" href="https://drwangchao.github.io/thz/">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="field.js?v=3"></script>
-  <script defer src="papers.js"></script>
-  <script defer src="research.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="field.js?v=4"></script>
+  <script defer src="research.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -37,8 +36,8 @@
         </div>
         <nav>
           <a class="here" href="#overview" data-en="Overview">研究概览</a>
+          <a href="#explainer" data-en="Explainer">科普介绍</a>
           <a href="#performance" data-en="Performance">性能对比</a>
-          <a href="#papers" data-en="Papers">论文成果</a>
         </nav>
         <button id="lang"><svg><use href="#globe"/></svg><span data-en="中文">EN</span></button>
         <a class="home" href="https://drwangchao.github.io/"><span>Chao Wang</span><svg><use href="#out"/></svg></a>
@@ -52,7 +51,7 @@
         <div id="stages" role="group" aria-label="分步演示"></div>
         <div class="actions">
           <a class="primary" href="#performance"><span data-en="Compare results">查看性能对比</span><svg><use href="#down"/></svg></a>
-          <a class="link" href="#papers"><svg><use href="#book"/></svg><span data-en="18 papers">18 篇论文</span></a>
+          <a class="link" href="#explainer"><svg><use href="#book"/></svg><span data-en="Explainer">科普介绍</span></a>
         </div>
       </div>
       <div class="art">
@@ -83,6 +82,26 @@
     </div>
   </section>
   <main>
+    <section id="explainer" aria-labelledby="storyTitle">
+      <div class="wrap story">
+        <div class="story-copy">
+          <div class="kicker" data-en="EXPLAINER">科普介绍</div>
+          <h2 id="storyTitle" data-en="How does a signal get around a building?">楼房挡住了信号，手机怎么收到消息？</h2>
+          <p data-en="Terahertz waves can carry large amounts of data very quickly, but a building can block their path. A base station first probes the surroundings to find a route. It then steers the signal towards a smart reflecting surface on a wall, which redirects the waves to a phone. When several people go online at once, the station can combine part of each message into one broadcast and send the remaining parts separately at the same time. Each phone decodes the broadcast first, subtracts it from the received signal and reads its own part.">太赫兹电波能在短时间内传送大量数据，却容易被楼房挡住。基站可以先发出探测信号找路，再调整天线阵列的发射方向，让电波借助墙上的智能反射面“拐个弯”，到达你的手机。多人同时上网时，基站还可以从每个人的消息里取出一部分，合成一条广播，和各人的其余消息一起发出。每部手机先读出广播，从收到的信号中扣除它，再读出单独发给自己的那一份。</p>
+        </div>
+        <div class="story-art">
+          <canvas id="city" role="img" aria-label="楼房挡住基站与手机之间的直达信号。智能反射面改变电波的方向，两位用户同时收到公共广播和各自的消息。"></canvas>
+          <div class="story-controls">
+            <div id="storySteps" role="group" aria-label="科普动画分步演示">
+              <button data-en="Blocked">直达受阻</button>
+              <button data-en="Reflected">反射绕行</button>
+              <button data-en="Two users">多人接收</button>
+            </div>
+            <button id="storyPlay" class="circle" aria-label="暂停科普动画"><svg><use href="#stop"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="wrap analysis" id="performance">
       <div class="heading">
         <div><div class="kicker">PERFORMANCE</div><h2 data-en="Performance comparison">性能对比</h2></div>
@@ -113,21 +132,9 @@
         </div>
       </div>
     </section>
-    <section id="papers">
-      <div class="wrap">
-        <div class="heading"><div><div class="kicker">PUBLICATIONS</div><h2><span data-en="Publications">论文成果</span> <sup id="count">18</sup></h2></div>
-          <div class="switcher" id="filters" role="group" aria-label="筛选论文"></div>
-        </div>
-        <div class="about">
-          <div class="project" data-en="NSFC–RS China–UK Joint Research  ·  Grant 12411530120  ·  2024–2026">NSFC–RS 中英合作项目  ·  项目批准号 12411530120  ·  2024–2026</div>
-          <p data-en="Xidian University and University College London (UCL) collaborated on intelligent signal processing for extremely large terahertz arrays. The project produced 18 papers, including six co-authored by researchers from both universities.">西安电子科技大学（Xidian University）与伦敦大学学院（University College London）合作开展“面向太赫兹通信的超大规模阵列信号智能处理技术研究”。这里收录 18 篇项目相关论文，其中 6 篇由两校研究人员共同署名。</p>
-        </div>
-        <div id="list"></div>
-        <button id="more"></button>
-      </div>
-    </section>
   </main>
   <footer><div class="wrap"><a href="https://drwangchao.github.io/">Chao Wang <b>·</b> <span data-en="Homepage">个人主页</span></a>
+  <a href="/project/" data-en="Project">项目主页</a>
   <a href="#overview"><span data-en="Back to top">回到顶部</span><svg><use href="#down"/></svg></a></div></footer>
   <noscript>请启用 JavaScript 查看动态演示与仿真图表。 Enable JavaScript to explore the interactive results.</noscript>
 </body>

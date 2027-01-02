@@ -1,9 +1,9 @@
 /* Animated schematic. Coordinates describe a projection, never measured data. */
-function createField(canvas, onPhase, onNext) {
+function createField(canvas, onPhase, onNext, story=false) {
   const g = canvas.getContext('2d');
   const back = document.createElement('canvas');
   const tau = Math.PI*2, sin = Math.sin, cos = Math.cos;
-  let topic=0, english=false, time=0, playing=true, shown=true, auto=true, frame=0, last=0;
+  let topic=story?3:0, english=false, time=0, playing=true, shown=true, auto=true, frame=0, last=0;
   let W,H,sx,sy,phase=-1;
   let seed=41;
   function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
@@ -187,7 +187,7 @@ function createField(canvas, onPhase, onNext) {
     }
     glow(len*.72,0,len*.34,15,col,.22*amount);g.restore()
   }
-  function phoneUser(x,y,c,t,size=1,style=0){
+  function phoneUser(x,y,c,t,size=1,style=0,receiving=true){
     g.save();g.translate(x,y);g.scale(size,size);
     const hair='#10223d',skin=grad(35,0,89,0,'#ffe0b7','#e8a181','#965651');
     const coat=grad(43,0,112,0,tint(c,.99),['#257ebb','#7e67c6','#bd6b33'][style],'#132d52');
@@ -224,6 +224,7 @@ function createField(canvas, onPhase, onNext) {
     disk(0,16,1.5,'#cff7ff');g.restore();
     shape('M19 15L15 0Q13 -7 10 -3L10 8 3 11Q-2 14 4 17L10 20Z',skin);
     for(let i=0;i<3;i++)line([[-9+i*1.3,6+i*4],[-4+i*1.3,5+i*4]],'#ffe4c3',2.8);
+    if(!receiving){g.restore();return}
     glow(-4,-8,38,42,c,.32);
     for(let i=0;i<2;i++){
       const p=(i*.5+t*.72)%1;
@@ -405,7 +406,138 @@ function createField(canvas, onPhase, onNext) {
       }
     }
   }
-  const spans=[[0,3.1,5.1,12],[0,4.4,6.6,14],[0,4.5,10.5,18.5]];
+  // Cache the skyline and the foreground obstruction at the canvas resolution.
+  function street(){
+    seed=29;
+    g.fillStyle=grad(0,0,0,620,'#06142a','#103866','#437597','#132f4d');
+    g.fillRect(0,0,1000,620);
+    glow(705,318,540,290,'114,172,233',.35);
+    for(let k=0;k<150;k++)disk(rand()*1000,rand()*280,rand()*1.6,tint(pale,.12+.51*rand()));
+    for(let row=0;row<2;row++){
+      for(let x=-20;x<1000;){
+        const w=25+rand()*59,h=55+rand()*180-row*36,y=425-h;
+        const fill=row?'#123357':'#325986';
+        rect(x,y,w,h,0,fill);
+        if(rand()>.5)rect(x+w*.24,y-16,w*.52,17,0,fill);
+        if(rand()>.6)line([[x+w/2,y],[x+w/2,y-35]],fill,3);
+        for(let j=y+12;j<415;j+=14)for(let i=x+5;i<x+w-7;i+=10){
+          if(rand()>.34)rect(i,j,5,5,0,tint(rand()<.19?gold:pale,.06+.26*rand()))
+        }
+        x+=w+4
+      }
+    }
+    g.fillStyle=grad(0,404,0,620,'#1a405f','#0f2946','#081a2e');g.fillRect(0,404,1000,216);
+    for(let i=-9;i<=9;i++)line([[517+i*41,404],[517+i*116,620]],'#639fce39',1.2);
+    for(const y of [405,421,445,481,529,596])line([[0,y],[1000,y]],'#94cffb36',1.35);
+    // The smart surface sits on a taller facade behind the obstructing building.
+    function building(x,y,w,h,d,windows,lit){
+      const front=grad(0,y,0,y+h,lit?'#294e76':'#183860','#102e54','#0a1a30');
+      const side=grad(x+w,0,x+w+d,0,'#132948','#0c213d');
+      const roof=[[x,y],[x+d,y-d*.37],[x+w+d,y-d*.37],[x+w,y]];
+      polygon([[x,y+h],[x+w,y+h],[x+w+d,y+h-d*.37],[x+w+d+65,y+h+14],[x+43,y+h+14]],'#05162c6e');
+      polygon([[x+w,y],[x+w+d,y-d*.37],[x+w+d,y+h-d*.37],[x+w,y+h]],side,'#5382a5',1);
+      rect(x,y,w,h,0,front,'#5a88af',1);
+      polygon(roof,'#45749b','#7eb8df',1.8);
+      const step=(w-16)/windows;
+      for(let i=0;i<windows;i++){
+        const X=x+8+i*step;
+        for(let j=0;j<Math.floor((h-26)/27);j++){
+          const Y=y+12+j*27,c=rand();
+          rect(X,Y,step-4,18,1,c>.8?tint(gold,lit?.72:.31):tint('102,182,255',.08+c*.36));
+          line([[X,Y+6],[X+step-4,Y+6]],'#071f365c',1.5)
+        }
+      }
+      for(let i=1;i<4;i++){
+        const X=x+w+d*i/4;
+        line([[X,y-(X-x-w)*.37],[X,y+h-(X-x-w)*.37]],'#6ea7cd50',2.8)
+      }
+      for(let j=0;j<Math.floor((h-26)/27);j++){
+        const Y=y+32+j*27;
+        line([[x,Y],[x+w,Y],[x+w+d,Y-d*.37]],'#6294c34f',1.8)
+      }
+      line([[x,y+3],[x+w,y+3],[x+w+d,y+3-d*.37]],'#9ed7f4',2)
+    }
+    building(441,76,181,351,41,9,false);
+    building(351,247,154,277,52,7,true);
+    rect(391,484,70,39,0,'#0f3250','#598baf',1);
+    for(let j=0;j<3;j++)rect(395+j*22,489,19,33,0,'#376787');
+    line([[382,481],[469,481]],'#87c6e9',4);
+    glow(425,491,100,55,aqua,.17);
+    back.width=W;back.height=H;back.getContext('2d').drawImage(canvas,0,0)
+  }
+  function cityScene(t,stage){
+    const array=[182,299],wall=[351,344],panel=[532,121],phones=[[693,390],[833,279]];
+    const red='255,135,115';
+    g.save();g.translate(-90,102);g.scale(.89,.89);tower(t);g.restore();
+    tag(151,118,'基站','Base station',pale,false,21);
+    // Blocked direct route, with a pulse that ends at the near wall.
+    if(!stage){
+      beam(wall,28,aqua,6,t,1,0,array);
+      const h=(t*.8)%1;
+      glow(...wall,58,58,red,.85);
+      oval(...wall,16+29*h,16+29*h,0,tint(red,1-h),3);
+      for(const i of [-1,1])line([[337,344+i*14],[365,344-i*14]],'#ffc0a8',5.5);
+      tag(351,418,'楼房遮挡','Blocked',red,true,21)
+    }else{
+      beam(panel,38,aqua,6,t,1,0,array);
+      if(stage===2){
+        // A single common wavefront covers both handsets.
+        g.save();g.translate(...panel);
+        const a=.375,b=1.115;
+        g.beginPath();g.moveTo(0,0);g.arc(0,0,393,a,b);g.closePath();
+        const fan=g.createRadialGradient(0,0,14,0,0,393);
+        fan.addColorStop(0,tint(mint,.07));fan.addColorStop(.77,tint(mint,.28));fan.addColorStop(1,tint(mint,0));
+        g.fillStyle=fan;g.fill();
+        for(let j=0;j<6;j++){
+          const u=(t*.24+j/6)%1,r=28+345*u;
+          oval(0,0,r,r,0,tint(mint,.87*sin(u*Math.PI)),3.4,a,b)
+        }
+        g.restore();
+        beam(phones[1],20,colors[1],1,t,.95,0,panel);
+      }
+      beam(phones[0],stage===1?36:20,aqua,1,t,1,0,panel);
+      // Light packets follow the same path length on either side of the reflector.
+      for(let i=0;i<stage;i++){
+        const target=phones[i],d1=Math.hypot(panel[0]-array[0],panel[1]-array[1]);
+        const d2=Math.hypot(target[0]-panel[0],target[1]-panel[1]);
+        for(let k=0;k<3;k++){
+          const s=(t*245+k*238)%(d1+d2);
+          const pos=s<d1?lerp(array,panel,s/d1):lerp(panel,target,(s-d1)/d2);
+          glow(...pos,23,23,s<d1?aqua:colors[i],.96);disk(...pos,4,'#f5ffff')
+        }
+      }
+      if(stage===2){
+        line([[797,145],[797,167],[752,214]],tint(mint,.8),2);
+        tag(796,108,'公共广播','Broadcast',mint,true,20)
+      }
+    }
+    // Draw individual, independently tunable tiles of the reflector.
+    rect(446,86,172,70,5,'#0d213a',tint(stage?aqua:pale,.82),2.5);
+    for(let j=0;j<4;j++)for(let k=0;k<12;k++){
+      const hi=stage?.39+.56*cos(t*4-k*.35-j*.15)**2:.24;
+      rect(450+14*k,90+j*16,10.8,13,1.2,tint(stage?lilac:'105,164,210',hi),'#aecfff',.85)
+    }
+    if(stage)glow(...panel,98,54,lilac,.57);
+    tag(533,40,'智能反射面','Smart reflector',pale,false,21);
+    phones.forEach(([x,y],i)=>{
+      const live=i<stage;
+      phoneUser(x,y,colors[i],t,i?.86:1.02,i,live);
+      if(live){
+        const p=(t*.76)%1;
+        oval(x,y,23+24*p,23+24*p,0,tint(colors[i],.89*(1-p)),3.4);
+        if(stage===2)oval(x,y,26,30,0,tint(mint,.65),2.3)
+      }
+    });
+    if(stage){
+      line([[624,440],[624,427],[674,404]],tint(aqua,.85),2);
+      if(stage===1)tag(624,475,'已接收','Received',aqua,true,20);
+      else{
+        tag(624,475,'消息 1','Msg 1',aqua,true,20);
+        tag(877,498,'消息 2','Msg 2',colors[1],true,20)
+      }
+    }
+  }
+  const spans=[[0,3.1,5.1,12],[0,4.4,6.6,14],[0,4.5,10.5,18.5],[0,3.4,7.8,14]];
   let held=-1, elapsed=0;
   function draw(){
     const t=time, stops=spans[topic], stage=held>=0?held:elapsed<stops[1]?0:elapsed<stops[2]?1:2;
@@ -415,6 +547,7 @@ function createField(canvas, onPhase, onNext) {
     if(key!==phase){phase=key;onPhase(key)}
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.drawImage(back,0,0);
     g.scale(W/1000,H/620);g.lineJoin='round';g.lineCap='round';
+    if(story){cityScene(t,stage);return}
     tower(t);
     if(topic===0)training(t,f);
     else if(topic===1)hybrid(t,f);
@@ -433,7 +566,9 @@ function createField(canvas, onPhase, onNext) {
     sx=canvas.clientWidth/1000;sy=canvas.clientHeight/620;
     if(!sx||!sy)return;
     W=canvas.width=Math.round(sx*1000*scale);H=canvas.height=Math.round(sy*620*scale);
-    g.setTransform(W/1000,0,0,H/620,0,0);background();draw()
+    g.setTransform(W/1000,0,0,H/620,0,0);
+    if(story)street();else background();
+    draw()
   }
   function step(now){
     if(!playing||!shown)return;
@@ -442,14 +577,14 @@ function createField(canvas, onPhase, onNext) {
       time+=stepTime;elapsed+=stepTime;
       if(held<0&&elapsed>=spans[topic][3]){
         elapsed=0;
-        if(auto)onNext();
+        if(auto&&onNext)onNext();
       }
       draw()
     }
     frame=requestAnimationFrame(step)
   }
   function update(){cancelAnimationFrame(frame);last=0;if(shown&&playing)frame=requestAnimationFrame(step)}
-  elapsed=5.5;resize();
+  elapsed=story?(matchMedia("(prefers-reduced-motion: reduce)").matches?8:0):5.5;resize();
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;update()},{threshold:.08}).observe(canvas);
   return {
@@ -458,6 +593,7 @@ function createField(canvas, onPhase, onNext) {
       if(reset)elapsed=playing?0:spans[n][2]+5;
       phase=-1;draw()
     },
+    seek(index){elapsed=spans[topic][index];held=-1;phase=-1;draw()},
     inspect(index){
       auto=false;held=index;elapsed=index<0?0:spans[topic][index]+(playing?0:1.6);
       phase=-1;draw()

@@ -1,0 +1,71 @@
+---
+layout: default
+permalink: /project/
+title: "Project"
+excerpt: "NSFC–RS 中英合作项目 · 西安电子科技大学与伦敦大学学院联合开展太赫兹通信研究。"
+---
+<style>
+  .project-index{max-width:1180px;margin:0 auto;padding:clamp(42px,7vw,105px) clamp(20px,4vw,54px) 68px}
+  .project-index h1{display:flex;gap:14px;align-items:center;margin:0 0 25px;font-size:1.16em;letter-spacing:.01em}
+  .project-index h1:before{content:"";width:34px;height:3px;background:#0d91a4}
+  .joint-project{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(108deg,#fff 35%,#eff9fd);color:#112b47;border-block:1px solid #cbdfe7;padding:clamp(36px,6vw,78px) clamp(20px,4vw,56px)}
+  .joint-project h2{margin:0;padding:0;border:0;font-size:clamp(27px,3.1vw,42px);line-height:1.45;color:#123957;letter-spacing:-.02em}
+  .joint-project h2 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.44em}
+  .joint-project h2 a:after{position:absolute;content:"";inset:0}
+  .joint-project h2 a:is(:hover,:focus-visible){color:#007587;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}
+  .joint-project h2 svg{color:#007e94;width:.9em;height:.9em;transition:transform .22s}
+  .joint-project h2 a:hover svg{transform:translateX(5px)}
+  .joint-project .project-logos{display:flex;gap:clamp(16px,2.1vw,30px);margin:28px 0 36px;align-items:center}
+  .project-logos img{display:block;width:auto;height:clamp(35px,5vw,60px)}
+  .project-logos img:last-child{height:clamp(25px,3.6vw,43px)}
+  .project-logos i{width:1px;height:42px;background:#ccd6e3}
+  .joint-project p{color:#365675;margin:0;font-size:clamp(15px,1.3vw,18px);line-height:1.8;max-width:65%;text-wrap:pretty}
+  .joint-project .project-meta{margin-top:10px;letter-spacing:.02em;font-size:14px;color:#536d83}
+  .project-wave{position:absolute;z-index:-1;right:0;top:50%;transform:translateY(-50%);width:50%;height:auto}
+  @media(max-width:840px){
+    .project-wave{right:-10%;opacity:.66}
+    .joint-project p{max-width:74%}
+  }
+  @media(max-width:630px){
+    .joint-project{background:linear-gradient(#fff 42%,#ecf9ff);padding:28px 12px 0}
+    .joint-project h2{font-size:clamp(19px,6vw,30px)}
+    .joint-project .project-logos{gap:4vw;margin:20px 0 23px}
+    .project-logos i{height:7.4vw}
+    .project-logos img{height:9vw}.project-logos img:last-child{height:6.4vw}
+    .joint-project p{max-width:100%;font-size:15px;text-wrap:balance}.joint-project .project-meta{font-size:13px}
+    .project-wave{display:block;position:relative;right:auto;top:auto;transform:none;width:112%;margin:-5% 0 -11% -10%;opacity:1}
+  }
+</style>
+<main class="project-index">
+  <h1>Project</h1>
+  <article class="joint-project" lang="zh-CN">
+    <h2><a href="/thz/">NSFC–RS 中英合作项目<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H28M18 6L28 16L18 26"/></svg></a></h2>
+    <div class="project-logos">
+      <img src="/thz/xidian.png" alt="西安电子科技大学 Xidian University" width="270" height="72">
+      <i aria-hidden="true"></i>
+      <img src="/thz/ucl.svg" alt="伦敦大学学院 University College London (UCL)" width="1394" height="391">
+    </div>
+    <p>面向太赫兹通信的超大规模阵列信号智能处理技术研究</p>
+    <p class="project-meta">2024–2026　·　项目批准号 12411530120</p>
+    <svg aria-hidden="true" viewBox="0 0 540 420" class="project-wave" fill="none">
+      <defs>
+        <linearGradient id="front"><stop stop-color="#2877b0" stop-opacity="0"/><stop offset=".3" stop-color="#2877b0" stop-opacity=".26"/><stop offset=".72" stop-color="#048ba9" stop-opacity=".9"/><stop offset="1" stop-color="#66dcd3" stop-opacity=".38"/></linearGradient>
+        <linearGradient id="back"><stop stop-color="#0bb39e" stop-opacity="0"/><stop offset=".48" stop-color="#3bc1ba" stop-opacity=".5"/><stop offset="1" stop-color="#575fae" stop-opacity=".58"/></linearGradient>
+        <radialGradient id="aura"><stop stop-color="#61f3dd" stop-opacity=".72"/><stop offset="1" stop-color="#75dafa" stop-opacity="0"/></radialGradient>
+        <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".95" fill="#4e899d" opacity=".28"/></pattern>
+      </defs>
+      <circle cx="362" cy="188" r="179" fill="url(#dots)"/>
+      <circle cx="362" cy="188" r="128" fill="url(#aura)"/>
+      <g stroke="#4298b4" opacity=".33">
+        <circle cx="362" cy="188" r="154" stroke-dasharray="2 6"/><circle cx="362" cy="188" r="108"/><circle cx="362" cy="188" r="76" stroke-dasharray="4 4"/><circle cx="362" cy="188" r="44"/>
+      </g>
+      <g stroke="url(#back)" stroke-width="1.2">
+        {% for i in (0..23) %}<path d="M0 {{ i | times: 4 | plus: 232 }} C157 {{ i | times: -8 | plus: 210 }} 228 {{ i | times: 6 | plus: 276 }} 362 188 S506 {{ i | times: 8 | plus: 110 }} 549 {{ i | times: 7 | plus: 72 }}"/>{% endfor %}
+      </g>
+      <g stroke="url(#front)" stroke-width="1.2">
+        {% for i in (0..31) %}<path d="M0 {{ i | times: 6 | plus: 138 }} C187 {{ i | times: -8 | plus: 462 }} 230 {{ i | times: 6 | plus: 62 }} 362 188 S497 {{ i | times: -7 | plus: 298 }} 545 {{ i | times: -6 | plus: 329 }}"/>{% endfor %}
+      </g>
+      <circle cx="362" cy="188" r="21" stroke="#1678a5"/><circle cx="362" cy="188" r="8" fill="#097699" stroke="#fff" stroke-width="3"/>
+    </svg>
+  </article>
+</main>

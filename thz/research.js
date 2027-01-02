@@ -2,13 +2,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const doi=i=>'https://doi.org/10.1109/'+papers[i-1][4];
 const chapters=[...document.querySelectorAll('.chapter')];
-// Author affiliations on the project papers, following PDF numbering.
-const joint=new Set([4,5,6,8,10,13]);
 const studies=[
   {
-    id:13, fig:'5', venue:'ICC Workshops 2026', x:[-5,-2.5,0,2.5,5,7.5,10], unit:'dB', ticks:[-16,-14,-12,-10,-8,-6], at:2,
+    doi:'10.1109/ICCWorkshops63917.2026.11586504', fig:'5', venue:'ICC Workshops 2026', x:[-5,-2.5,0,2.5,5,7.5,10], unit:'dB', ticks:[-16,-14,-12,-10,-8,-6], at:2,
     lead:['<strong>波束训练</strong>要先找到能接收信号的阵元。在 30 GHz 近场仿真中，联合分析多条传播路径，让弱信号下的信道估计更准确，为波束聚焦提供依据。',
           '<strong>Beam training</strong> starts by finding which elements receive a signal. In a 30 GHz near-field simulation, combining observations from multiple paths improved channel estimates even when one path faded.'],
     phases:[['逐径估计','联合识别可见区域','共享可见区域'],['Separate paths','Combining observations','Shared visibility']],
@@ -24,7 +21,7 @@ const studies=[
     data:[[[-10.7,-12.7,-13.5,-14,-14.5,-14.7,-14.8],[-7.7,-8.8,-10.1,-10.9,-11.4,-11.8,-12.2]]],
     note:['图 5 的图题和正文说明横轴为信噪比，原图横轴文字与图 4 互换。这里按图题和正文读取。约 3 dB 来自论文对图 4 收敛结果的总结，指标为信道估计误差。','The horizontal labels in Figs. 4 and 5 appear interchanged. Following the caption and discussion, Fig. 5 is plotted against SNR. The headline of about 3 dB is the authors’ summary of channel estimation gains in Fig. 4.']
   },{
-    id:15, fig:'3', venue:'GLOBECOM 2025', x:[25,30,35,40,45], unit:'dBm', ticks:[0,0.5,1,1.5,2,2.5,3,3.5], at:3,
+    doi:'10.1109/GLOBECOM59602.2025.11432723', fig:'3', venue:'GLOBECOM 2025', x:[25,30,35,40,45], unit:'dBm', ticks:[0,0.5,1,1.5,2,2.5,3,3.5], at:3,
     lead:['<strong>混合预编码优化</strong>让基站同时传送数据和探测无人机。优化前，部分通信信号会泄漏到无人机。联合调整数字和模拟预编码器后，青色通信波束对准手机，金色雷达波束对准无人机。','<strong>Hybrid precoding</strong> lets a base station communicate and sense at once. Initially some data reaches the drone. Joint digital and analog precoding directs the cyan data beam to the phone and the gold radar beam to the drone.'],
     phases:[['优化前 · 通信信号泄漏','联合调整数字与模拟权值','优化后 · 双波束分离'],['Before · data leakage','Optimizing both precoders','After · separated beams']],
     type:['近场通感一体化  /  0.4–0.4385 THz','Near-field ISAC  /  0.4–0.4385 THz'],
@@ -39,7 +36,7 @@ const studies=[
     data:[[[.67,1.39,1.99,2.72,3],[.84,1.39,1.78,1.9,1.85]],[[.39,.88,1.55,2.28,2.53],[.46,.86,1.23,1.39,1.35]]],
     note:['图 3 的两组曲线按子载波数配对，射频链数从 16 变为 4。不同功率下两种方法各有差异，低功率点的 CVNN 速率可能略低。','Curves in Fig. 3 are matched by subcarrier count. The comparison changes the number of RF chains from 16 to 4. At low power CVNN can deliver a slightly lower secrecy rate.']
   },{
-    id:7, fig:'7', venue:'IEEE Transactions on Communications 2026', x:[3,4,5,6,7,8], unit:'', ticks:[10,12,14,16,18,20,22,24], at:3,
+    doi:'10.1109/TCOMM.2025.3626023', fig:'7', venue:'IEEE Transactions on Communications 2026', x:[3,4,5,6,7,8], unit:'', ticks:[10,12,14,16,18,20,22,24], at:3,
     lead:['<strong>速率分拆多址接入（RSMA）</strong>把每位用户的消息拆成两部分。基站将绿色的公共部分合并编码成一条公共流 C，分别编码三位用户的私有部分。','<strong>Rate-splitting multiple access (RSMA)</strong> splits each message in two. The green parts form one common stream C. The other parts form three private streams.'],
     phases:[['消息拆分 · 合并公共部分','公共流与私有流同时发射','手机先解码公共流 C','串行干扰消除 · 减去 C','解私有流，重组各自消息'],['Split messages and combine C','Transmit all streams together','Decode common stream C','Cancel C at each receiver','Decode and reassemble']],
     type:['下行 RSMA  /  20 dBm','Downlink RSMA  /  20 dBm'],
@@ -53,7 +50,7 @@ const studies=[
     data:[[[14,17.2,19.5,21.3,22.3,22.3],[13.4,14.7,12.8,14.4,16.3,15.7]],[[14,17.2,19.5,21.3,22.3,22.3],[14,16.9,18.8,20.4,21.6,22.5]]],
     note:['三种方法都使用 RSMA。差值反映同一接入方式下的预编码算法差异。图 7 中 AIDLN 在 4 至 7 名用户时优于固定迭代次数的 WMMSE，8 名用户时略低。','All methods use RSMA. Differences reflect the choice of precoder. With four to seven users AIDLN beats fixed-iteration WMMSE. For eight it is slightly lower.']
   },{
-    id:1, fig:'4(a)', venue:'IEEE Network 2026', x:[3,4,5,6], unit:'', ticks:[20,40,60,80,100,120,140], at:3,
+    doi:'10.1109/MNET.2026.3686182', fig:'4(a)', venue:'IEEE Network 2026', x:[3,4,5,6], unit:'', ticks:[20,40,60,80,100,120,140], at:3,
     lead:['<strong>多用户复用</strong>让多个用户共享频谱。基站切换流体天线的发射位置，避开强干扰区域。在每小区 6 名用户的仿真中，传完全部数据的时间缩短约四成。',
           '<strong>Multi-user multiplexing</strong> lets users share spectrum. Switching antenna ports helps avoid interference. In a six-user-per-cell simulation, serving all users took about 40% less time.'],
     phases:[['固定端口传输','切换发射端口','多用户协同传输'],['Fixed ports','Switching ports','Coordinated delivery']],
@@ -70,7 +67,7 @@ const studies=[
     note:['图 4(a) 在相同预测步数下对比两类天线。约 40% 是论文对 6 名用户场景的概括。交互读数由对应曲线的时隙数计算，不包含额外控制信令耗时。','Fig. 4(a) compares antenna types at the same prediction horizon. About 40% is the paper’s summary for six users. The interactive percentages use the plotted slot counts and exclude additional control signaling time.']
   }
 ];
-let lang=0,topic=0,filter=-1,expanded=false,variant=0,idx=studies[0].at;
+let lang=0,topic=0,variant=0,idx=studies[0].at;
 const pick=pair=>pair[lang], tr=(zh,en)=>lang?en:zh;
 const label=i=>chapters[i].querySelector('.topic').textContent;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -160,7 +157,7 @@ function buttons(id,start,last,chosen,call){
   }
   [...box.children].forEach((b,k)=>{
     const i=k+start;
-    b.textContent=i===3?tr('两校合著','Joint papers'):i<0?tr('全部','All'):label(i);
+    b.textContent=label(i);
     b.setAttribute('aria-pressed',i===chosen);
   });
 }
@@ -177,7 +174,7 @@ function study(){
   chapters.forEach((el,i)=>el.setAttribute('aria-pressed',i===topic));
   buttons('study',0,2,topic,choose);
   for(const [id,name] of Object.entries({type:'type',caseTitle:'title',how:'how',setup:'setup',methods:'methods',axis:'y',xLabel:'slider',variantText:'option'}))$(id).textContent=pick(s[name]);
-  $('source').href=doi(s.id);$('source').innerHTML=s.venue+tr(' · 图 ',' · Fig. ')+s.fig+icon('out');
+  $('source').href='https://doi.org/'+s.doi;$('source').innerHTML=s.venue+tr(' · 图 ',' · Fig. ')+s.fig+icon('out');
   $('point').max=s.x.length-1;$('point').value=idx;
   $('point').setAttribute('aria-label',pick(s.slider));
   $('variantLabel').hidden=!s.choices.length;
@@ -248,28 +245,21 @@ function cursor(event){
 }
 $('chart').onpointermove=cursor;$('chart').onpointerdown=cursor;
 new ResizeObserver(()=>chart()).observe($('chart'));
-function catalog(){
-  buttons('filters',-1,3,filter,i=>{filter=i;expanded=false;catalog()});
-  const order=[13,15,7,1,4,5,6,8,10,18,11,2,3,9,12,14,16,17].filter(i=>filter===3?joint.has(i):filter<0||papers[i-1][0]===filter);
-  $('count').textContent=order.length;
-  const list=$('list');list.replaceChildren();
-  for(const i of order.slice(0,expanded?18:6)){
-    const [group,year,title,venue]=papers[i-1];
-    const a=document.createElement('a');a.className='entry';a.href=doi(i);a.target='_blank';a.rel='noopener';
-    a.innerHTML='<span class="id">'+String(i).padStart(2,'0')+'</span><div><h4 lang="en"></h4><p class="summary"></p><p class="venue"></p></div><span class="theme">'+label(group)+'</span>'+icon('out');
-    a.querySelector('h4').textContent=title;a.querySelector('.venue').textContent=venue+'  ·  '+year;
-    a.querySelector('.summary').textContent=pick(summaries[i-1]);
-    if(joint.has(i)){
-      const badge=document.createElement('span');badge.className='joint';
-      badge.textContent=tr('两校合著','Xidian × UCL');
-      a.querySelector('.venue').append(badge);
-    }
-    list.append(a);
-  }
-  $('more').hidden=order.length<=6;
-  $('more').innerHTML=expanded?tr('收起论文','Show fewer'):tr('查看全部 18 篇论文','Show all 18 papers')+icon('down');
+const storyButtons=[...$('storySteps').children];
+let storyPlaying=!motion.matches;
+const city=createField($('city'),stage=>{
+  storyButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
+},null,true);
+function storyPlayer(){
+  city.play(storyPlaying);
+  const label=storyPlaying?tr('暂停科普动画','Pause explainer'):tr('播放科普动画','Play explainer');
+  $('storyPlay').title=label;
+  $('storyPlay').setAttribute('aria-label',label);
+  $('storyPlay').innerHTML=icon(storyPlaying?'stop':'start');
 }
-$('more').onclick=()=>{expanded=!expanded;catalog();if(!expanded)$('papers').scrollIntoView()};
+$('storyPlay').onclick=()=>{storyPlaying=!storyPlaying;storyPlayer()};
+storyButtons.forEach((b,i)=>b.onclick=()=>city.seek(i));
+motion.addEventListener('change',e=>{if(e.matches){storyPlaying=false;storyPlayer()}});
 function translate(){
   document.documentElement.lang=tr('zh-CN','en');
   document.title=tr('太赫兹可靠通信 | 西安电子科技大学与伦敦大学学院联合研究成果','Reliable THz Communications | Joint research by Xidian University and University College London');
@@ -279,9 +269,11 @@ function translate(){
   });
   document.querySelector('.chapters').setAttribute('aria-label',tr('研究方向','Research topics'));
   $('study').setAttribute('aria-label',tr('选择仿真','Simulation'));
-  $('filters').setAttribute('aria-label',tr('筛选论文','Filter publications'));
+  $('storySteps').setAttribute('aria-label',tr('科普动画分步演示','Explainer stages'));
+  $('city').setAttribute('aria-label',tr('楼房挡住基站与手机之间的直达信号。智能反射面改变电波的方向，两位用户同时收到公共广播和各自的消息。','A building blocks the direct signal. A smart reflector redirects the waves to two phones, which receive a common broadcast and their own messages.'));
   $('lang').setAttribute('aria-label',tr('English','切换至中文'));
-  field.language(lang===1);study();catalog();player();
+  field.language(lang===1);study();player();
+  city.language(lang===1);storyPlayer();
 }
 $('lang').onclick=()=>{lang=1-lang;translate()};
 translate();
